@@ -1,0 +1,145 @@
+# Finite-Strain Solid Mechanics: Reference Notes
+
+Concise single-page summary of definitions, identities, and key results developed from first principles. For full derivations, worked examples, and figures, see the corresponding chapters.
+
+---
+
+## Outline
+
+1. **Kinematics:** Motion map ($\boldsymbol{\chi}$), deformation gradient ($\mathbf{F}$), Cauchy–Green tensors ($\mathbf{C}, \mathbf{b}$), and finite strain measures (including logarithmic strain).
+2. **Stress & Balance Laws:** Cauchy stress ($\boldsymbol{\sigma}$), First & Second Piola–Kirchhoff ($\mathbf{P}, \mathbf{S}$), Kirchhoff stress ($\boldsymbol{\tau}$), and weak-form momentum balance.
+3. **Hyperelasticity:** Strain energy density ($\psi$), frame indifference (objectivity), stress derivation, and tangent stiffness.
+4. **Small-Strain Plasticity (Warm-up):** Yield surface ($J_2$ / von Mises), hardening, flow rule, and KKT loading/unloading conditions.
+5. **Finite-Strain Plasticity & Nonlinear FEA:** Kröner–Lee split ($\mathbf{F} = \mathbf{F}^e \mathbf{F}^p$), radial return mapping in principal/log-strain space, algorithmic tangent, and Total/Updated Lagrangian Newton assembly.
+
+---
+
+## 1. Kinematics
+
+### 1.1 Reference vs. Current Configuration & the Motion Map
+
+* **Reference configuration ($\Omega_0$):** The undeformed starting shape of the body; material particles are labeled by their initial coordinates $\mathbf{X}$.
+* **Current configuration ($\Omega$):** The deformed shape at time $t$; particles occupy spatial coordinates $\mathbf{x}$.
+* **Motion map / deformation map ($\boldsymbol{\chi}$):** The smooth, invertible mapping that tracks where each particle moves over time:
+
+    $$
+    \mathbf{x} = \boldsymbol{\chi}(\mathbf{X}, t) = \mathbf{X} + \mathbf{u}(\mathbf{X}, t)
+    $$
+
+    where $\mathbf{u}(\mathbf{X}, t)$ is the displacement field.
+
+### 1.2 The Deformation Gradient ($\mathbf{F}$)
+
+* **Definition:** The Jacobian of the motion map with respect to reference coordinates:
+
+    $$
+    \mathbf{F} = \frac{\partial \mathbf{x}}{\partial \mathbf{X}} = \frac{\partial \boldsymbol{\chi}}{\partial \mathbf{X}} = \mathbf{I} + \frac{\partial \mathbf{u}}{\partial \mathbf{X}}
+    $$
+
+* **Physical meaning:** Maps infinitesimal material line elements from the reference body to the deformed body:
+
+    $$
+    d\mathbf{x} = \mathbf{F}\, d\mathbf{X}
+    $$
+
+    It is the fundamental local measure of how an infinitesimal neighborhood translates, rotates, stretches, and shears.
+* **Key properties:**
+    * **Pure translation / no deformation:** $\mathbf{u}$ is constant $\implies \frac{\partial \mathbf{u}}{\partial \mathbf{X}} = \mathbf{0} \implies \mathbf{F} = \mathbf{I}$.
+    * **Pure rigid rotation:** $\mathbf{F} = \mathbf{R} \in SO(3)$ (an orthogonal matrix with $\mathbf{R}^T \mathbf{R} = \mathbf{I}$ and $\det \mathbf{R} = 1$). Notice that $\mathbf{F} \neq \mathbf{I}$ even though the material experiences zero strain.
+    * **Local volume ratio:**
+
+        $$
+        J = \det \mathbf{F} = \frac{dV}{dV_0}
+        $$
+
+        Physically, $J > 0$ (matter cannot invert or vanish). Incompressibility corresponds to $J = 1$.
+* **Significance of $\mathbf{F}$:** Almost every subsequent object in finite-strain solid mechanics is built directly from $\mathbf{F}$—including rotation-free strain tensors (stripping out $\mathbf{R}$), volume/area mappings for converting integrals between $\Omega_0$ and $\Omega$, and the multiplicative split $\mathbf{F} = \mathbf{F}^e \mathbf{F}^p$ in finite plasticity.
+
+### 1.3 Cauchy–Green Deformation Tensors ($\mathbf{C}, \mathbf{b}$)
+
+Because $\mathbf{F}$ mixes rigid rotation with stretching and shearing ($\mathbf{F} = \mathbf{R} \neq \mathbf{I}$ under pure rotation), we construct symmetric, positive-definite deformation tensors by comparing squared lengths of infinitesimal material vectors.
+
+* **Right Cauchy–Green tensor ($\mathbf{C} = \mathbf{F}^T \mathbf{F}$):**
+    * **Domain:** Reference configuration ($\Omega_0 \rightarrow \Omega_0$; acts on $d\mathbf{X}$).
+    * **Geometric meaning:** Computes the **deformed squared length** of a reference vector $d\mathbf{X}$:
+
+        $$
+        \|d\mathbf{x}\|^2 = d\mathbf{X}^T (\mathbf{F}^T \mathbf{F})\, d\mathbf{X} = d\mathbf{X}^T \mathbf{C}\, d\mathbf{X}
+        $$
+
+    * **Key properties:** Symmetric positive definite; unstrained $\iff \mathbf{C} = \mathbf{I}$; invariant under superimposed spatial rotations ($\mathbf{F} \to \mathbf{Q}\mathbf{F} \implies \mathbf{C} \to \mathbf{C}$).
+* **Left Cauchy–Green tensor ($\mathbf{b} = \mathbf{F} \mathbf{F}^T$):**
+    * **Domain:** Current configuration ($\Omega \rightarrow \Omega$; acts on $d\mathbf{x}$).
+    * **Geometric meaning:** Its inverse $\mathbf{b}^{-1} = \mathbf{F}^{-T}\mathbf{F}^{-1}$ computes the **reference squared length** of a deformed vector $d\mathbf{x}$:
+
+        $$
+        \|d\mathbf{X}\|^2 = d\mathbf{x}^T (\mathbf{F}^{-T} \mathbf{F}^{-1})\, d\mathbf{x} = d\mathbf{x}^T \mathbf{b}^{-1}\, d\mathbf{x}
+        $$
+
+    * **Key properties:** Symmetric positive definite; unstrained $\iff \mathbf{b} = \mathbf{I}$; transforms with superimposed spatial rotations ($\mathbf{F} \to \mathbf{Q}\mathbf{F} \implies \mathbf{b} \to \mathbf{Q}\mathbf{b}\mathbf{Q}^T$).
+* **Polar decomposition & principal stretches:** Factoring $\mathbf{F} = \mathbf{R}\mathbf{U} = \mathbf{V}\mathbf{R}$ (with $\mathbf{R} \in SO(3)$ and symmetric positive-definite stretches $\mathbf{U}, \mathbf{V}$) gives:
+
+    $$
+    \mathbf{C} = \mathbf{U}^2, \qquad \mathbf{b} = \mathbf{V}^2 = \mathbf{R}\mathbf{C}\mathbf{R}^T
+    $$
+
+    $\mathbf{C}$ and $\mathbf{b}$ share identical eigenvalues $\lambda_1^2, \lambda_2^2, \lambda_3^2$ ($\lambda_i > 0$), where $\lambda_i$ are the **principal stretches** along three mutually orthogonal principal axes (in $\Omega_0$ for $\mathbf{C}$ and rotated by $\mathbf{R}$ into $\Omega$ for $\mathbf{b}$).
+
+### 1.4 Finite Strain Measures ($\mathbf{E}, \mathbf{e}, \mathbf{E}^{(0)}, \boldsymbol{\varepsilon}$)
+
+Because $\mathbf{C}$ and $\mathbf{b}$ equal $\mathbf{I}$ rather than $\mathbf{0}$ in the undeformed state, symmetric **strain tensors** are defined to vanish under rigid-body motion ($\mathbf{F} = \mathbf{R} \implies \text{strain} = \mathbf{0}$) and recover the small-strain tensor $\frac{1}{2}(\nabla \mathbf{u} + \nabla \mathbf{u}^T)$ when displacement gradients are small.
+
+* **Green–Lagrange strain ($\mathbf{E}$):**
+
+    $$
+    \mathbf{E} = \frac{1}{2}(\mathbf{C} - \mathbf{I}) = \frac{1}{2}(\mathbf{F}^T\mathbf{F} - \mathbf{I})
+    $$
+
+    * **Domain:** Reference configuration ($\Omega_0 \rightarrow \Omega_0$; acts on $d\mathbf{X}$).
+    * **Geometric meaning:** Measures the **change in dot product** (lengths and angles) of two reference vectors $d\mathbf{X}_1, d\mathbf{X}_2$:
+
+        $$
+        d\mathbf{x}_1 \cdot d\mathbf{x}_2 - d\mathbf{X}_1 \cdot d\mathbf{X}_2 = 2\, d\mathbf{X}_1^T \mathbf{E}\, d\mathbf{X}_2
+        $$
+
+    * **In terms of $\nabla_0 \mathbf{u} = \frac{\partial \mathbf{u}}{\partial \mathbf{X}}$:** $\mathbf{E} = \frac{1}{2}(\nabla_0 \mathbf{u} + \nabla_0 \mathbf{u}^T + \nabla_0 \mathbf{u}^T \nabla_0 \mathbf{u})$.
+    * **Why squared lengths?** Using $\mathbf{F}^T\mathbf{F}$ strips out rotation $\mathbf{R}$ as a pure polynomial in $\nabla_0 \mathbf{u}$ without requiring a matrix square root, while still matching $\Delta L / L_0$ to first order.
+    * **Role:** Standard in Total Lagrangian formulations; work-conjugate to the Second Piola–Kirchhoff stress ($\mathbf{S}$).
+* **Euler–Almansi strain ($\mathbf{e}$):**
+
+    $$
+    \mathbf{e} = \frac{1}{2}(\mathbf{I} - \mathbf{b}^{-1}) = \frac{1}{2}(\mathbf{I} - \mathbf{F}^{-T}\mathbf{F}^{-1})
+    $$
+
+    * **Domain:** Current configuration ($\Omega \rightarrow \Omega$; acts on $d\mathbf{x}$).
+    * **Geometric meaning:** Measures the exact same change in dot product, expressed in terms of deformed vectors $d\mathbf{x}_1, d\mathbf{x}_2$:
+
+        $$
+        d\mathbf{x}_1 \cdot d\mathbf{x}_2 - d\mathbf{X}_1 \cdot d\mathbf{X}_2 = 2\, d\mathbf{x}_1^T \mathbf{e}\, d\mathbf{x}_2
+        $$
+
+    * **In terms of $\nabla \mathbf{u} = \frac{\partial \mathbf{u}}{\partial \mathbf{x}}$:** $\mathbf{e} = \frac{1}{2}(\nabla \mathbf{u} + \nabla \mathbf{u}^T - \nabla \mathbf{u}^T \nabla \mathbf{u})$.
+    * **Role:** Spatial counterpart to $\mathbf{E}$ for Updated Lagrangian descriptions.
+* **Logarithmic (Hencky) strain ($\mathbf{E}^{(0)}, \boldsymbol{\varepsilon}$):** Motivated by 1D additive "true strain" $d\varepsilon = d\ell / \ell \implies \varepsilon = \int_{L_0}^{L} \frac{d\ell}{\ell} = \ln(\lambda)$, the 3D logarithmic strain applies the natural logarithm to the eigenvalues of the symmetric stretch tensors $\mathbf{U}$ and $\mathbf{V}$:
+    * **Reference configuration ($\Omega_0 \rightarrow \Omega_0$):**
+
+        $$
+        \mathbf{E}^{(0)} = \ln \mathbf{U} = \frac{1}{2}\ln \mathbf{C} = \sum_{i=1}^{3} \ln(\lambda_i)\,\mathbf{N}_i \otimes \mathbf{N}_i
+        $$
+
+    * **Current configuration ($\Omega \rightarrow \Omega$):**
+
+        $$
+        \boldsymbol{\varepsilon} = \ln \mathbf{V} = \frac{1}{2}\ln \mathbf{b} = \sum_{i=1}^{3} \ln(\lambda_i)\,\mathbf{n}_i \otimes \mathbf{n}_i
+        $$
+
+        where $\mathbf{N}_i$ and $\mathbf{n}_i = \mathbf{R}\mathbf{N}_i$ are the orthonormal principal directions in $\Omega_0$ and $\Omega$, respectively, and $\boldsymbol{\varepsilon} = \mathbf{R}\mathbf{E}^{(0)}\mathbf{R}^T$.
+    * **Key properties:**
+        * Symmetric between tension and compression ($\ln(2) = -\ln(0.5)$).
+        * **Exact volumetric/deviatoric split:** $\operatorname{tr}(\boldsymbol{\varepsilon}) = \sum \ln(\lambda_i) = \ln(\lambda_1 \lambda_2 \lambda_3) = \ln J$, so:
+
+            $$
+            \boldsymbol{\varepsilon} = \frac{1}{3}(\ln J)\,\mathbf{I} + \operatorname{dev}(\boldsymbol{\varepsilon})
+            $$
+
+            This allows finite-strain $J_2$ plasticity to carry over the additive small-strain radial return structure directly into principal log-strain space.
