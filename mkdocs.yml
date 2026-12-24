@@ -1,6 +1,6 @@
 site_name: Finite-Strain Solid Mechanics
 site_description: First-principles reference notes, chapters, visuals, and verification scripts for finite-strain solid mechanics and nonlinear FEA.
-site_url: http://spenseranderson.com/mechanics_tutor/
+site_url: https://mechanics.spenseranderson.com/
 repo_name: slanderson/mechanics_tutor
 repo_url: https://github.com/slanderson/mechanics_tutor
 

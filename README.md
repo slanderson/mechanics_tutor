@@ -31,4 +31,4 @@ uv run python scripts/<script_name>.py
 
 ## Web Deployment
 
-A GitHub Actions workflow (`.github/workflows/docs.yml`) builds `docs/` with `mkdocs build --strict` on pushes to `main` and publishes the output to GitHub Pages (`http://spenseranderson.com/mechanics_tutor/`).
+A GitHub Actions workflow (`.github/workflows/docs.yml`) builds `docs/` with `mkdocs build --strict` on pushes to `main` and publishes the output to GitHub Pages (`https://mechanics.spenseranderson.com/`).
