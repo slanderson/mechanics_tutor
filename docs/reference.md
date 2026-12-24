@@ -93,6 +93,8 @@ $$
 
 $\mathbf{C}$ and $\mathbf{b}$ share identical eigenvalues $\lambda_1^2, \lambda_2^2, \lambda_3^2$ ($\lambda_i > 0$), where $\lambda_i$ are the **principal stretches** along three mutually orthogonal principal axes (in $\Omega_0$ for $\mathbf{C}$ and rotated by $\mathbf{R}$ into $\Omega$ for $\mathbf{b}$).
 
+From the SVD $\mathbf{F} = \mathbf{Q}_1 \boldsymbol{\Lambda} \mathbf{Q}_2^T$ (with proper orthogonal $\mathbf{Q}_1, \mathbf{Q}_2$), the polar factors are directly $\mathbf{R} = \mathbf{Q}_1 \mathbf{Q}_2^T$, $\mathbf{U} = \mathbf{Q}_2 \boldsymbol{\Lambda} \mathbf{Q}_2^T$, and $\mathbf{V} = \mathbf{Q}_1 \boldsymbol{\Lambda} \mathbf{Q}_1^T$.
+
 ### 1.4 Finite Strain Measures ($\mathbf{E}, \mathbf{e}, \mathbf{E}^{(0)}, \boldsymbol{\varepsilon}$)
 
 Because $\mathbf{C}$ and $\mathbf{b}$ equal $\mathbf{I}$ rather than $\mathbf{0}$ in the undeformed state, symmetric **strain tensors** are defined to vanish under rigid-body motion ($\mathbf{F} = \mathbf{R} \implies \text{strain} = \mathbf{0}$) and recover the small-strain tensor $\frac{1}{2}(\nabla \mathbf{u} + \nabla \mathbf{u}^T)$ when displacement gradients are small.
