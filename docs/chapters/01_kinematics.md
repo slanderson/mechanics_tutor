@@ -144,14 +144,40 @@ $$
 \boldsymbol{\varepsilon} = \ln \mathbf{V} = \frac{1}{2}\ln \mathbf{b} = \sum_{i=1}^{3} \ln(\lambda_i)\,\mathbf{n}_i \otimes \mathbf{n}_i \qquad (\Omega \to \Omega)
 $$
 
-with $\boldsymbol{\varepsilon} = \mathbf{R}\mathbf{E}^{(0)}\mathbf{R}^T$. Key properties:
+with $\boldsymbol{\varepsilon} = \mathbf{R}\mathbf{E}^{(0)}\mathbf{R}^T$.
 
-* Symmetric between tension and compression: $\ln(\lambda) = -\ln(1/\lambda)$.
-* Exact additive volumetric–deviatoric split: $\operatorname{tr}(\boldsymbol{\varepsilon}) = \sum_{i=1}^3 \ln(\lambda_i) = \ln J$, so
+#### Why Logarithmic Strain?
+
+All three strain measures ($\mathbf{E}$, $\mathbf{e}$, and $\boldsymbol{\varepsilon}$) reduce to the infinitesimal strain tensor $\frac{1}{2}(\nabla\mathbf{u} + \nabla\mathbf{u}^T)$ when displacement gradients are small, yet they behave very differently at finite stretches:
+
+* **Tension–compression symmetry and physical limits:** Under extreme compression ($\lambda \to 0^+$), the 1D Green–Lagrange strain saturates at $E = \frac{1}{2}(\lambda^2 - 1) \to -0.5$; under extreme tension ($\lambda \to \infty$), Euler–Almansi strain saturates at $e = \frac{1}{2}(1 - \lambda^{-2}) \to +0.5$. Logarithmic strain satisfies $\ln(\lambda) = -\ln(1/\lambda)$, treating tension and compression symmetrically and diverging at both physical limits ($\lambda \to 0^+$ and $\lambda \to \infty$).
+* **Additivity for sequential coaxial stretches:** If a bar is stretched sequentially by $\lambda_1$ and then $\lambda_2$ (total stretch $\lambda = \lambda_2\lambda_1$), $\ln(\lambda_2\lambda_1) = \ln\lambda_2 + \ln\lambda_1$, unlike engineering strain, $E$, or $e$. *(In 3D, matrix additivity $\ln(\mathbf{U}_2\mathbf{U}_1) = \ln\mathbf{U}_2 + \ln\mathbf{U}_1$ holds only when $\mathbf{U}_1$ and $\mathbf{U}_2$ commute, i.e., when principal stretch axes do not rotate.)*
+* **Exact volumetric–deviatoric split:** Because $\operatorname{tr}(\boldsymbol{\varepsilon}) = \sum_{i=1}^3 \ln(\lambda_i) = \ln(\lambda_1\lambda_2\lambda_3) = \ln J$, logarithmic strain cleanly separates volume change from distortion at arbitrarily large strains:
 
 $$
 \boldsymbol{\varepsilon} = \frac{1}{3}(\ln J)\,\mathbf{I} + \operatorname{dev}(\boldsymbol{\varepsilon})
 $$
+
+By contrast, consider a volume-preserving ($J = 1$) uniaxial stretch $\lambda_1 = 2, \lambda_2 = \lambda_3 = 1/\sqrt{2}$: $\operatorname{tr}(\mathbf{E}) = +1.0 \neq 0$ and $\operatorname{tr}(\mathbf{e}) = -0.625 \neq 0$, whereas $\operatorname{tr}(\boldsymbol{\varepsilon}) = \ln(1) = 0$.
+
+* **Computational trade-off:** Green–Lagrange strain $\mathbf{E} = \frac{1}{2}(\mathbf{F}^T\mathbf{F} - \mathbf{I})$ is a low-degree polynomial in $\mathbf{F}$ with simple derivatives. Computing $\ln\mathbf{U}$ or $\ln\mathbf{V}$ requires a $3 \times 3$ symmetric eigendecomposition at every material point (and careful handling of coalescent eigenvalues when differentiating for tangent stiffness).
+
+![Comparison of 1D finite strain measures versus stretch](../assets/ch01_strain_measures.svg)
+
+#### Unifying View: The Seth–Hill Strain Family
+
+Material strain tensors belong to the one-parameter **Seth–Hill generalized strain family**:
+
+$$
+\mathbf{E}^{(m)} = \begin{cases}
+\dfrac{1}{m}\left(\mathbf{U}^m - \mathbf{I}\right), & m \neq 0 \\[6pt]
+\ln \mathbf{U}, & m = 0
+\end{cases}
+$$
+
+which recovers Green–Lagrange strain at $m = 2$, Biot (engineering stretch) strain at $m = 1$, logarithmic (Hencky) strain in the limit $m \to 0$ (via $\lim_{m \to 0} \frac{\lambda^m - 1}{m} = \ln\lambda$), and the material counterpart of Euler–Almansi strain $\frac{1}{2}(\mathbf{I} - \mathbf{C}^{-1})$ at $m = -2$.
+
+*Reproducible plot and numerical identity checks: `scripts/ch01_strain_measures.py`.*
 
 ---
 
