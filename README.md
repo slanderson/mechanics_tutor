@@ -1,6 +1,6 @@
 # mechanics_tutor
 
-First-principles study notes, reference sheets, visuals, animations, and verification scripts for **finite-strain solid mechanics** and **nonlinear finite element analysis (FEA)** (covering both Total Lagrangian and Updated Lagrangian formulations).
+First-principles study notes, reference sheets, and visuals for **finite-strain solid mechanics** and **nonlinear finite element analysis (FEA)** (covering both Total Lagrangian and Updated Lagrangian formulations).
 
 The repository is structured around a **single source of truth**: every page is plain Markdown in `docs/` with standard embedded figures and `.gif` animations in `docs/assets/`, so it reads cleanly standalone on GitHub, in VS Code, or in Obsidian—and builds directly into a web site via **MkDocs Material** and **KaTeX**.
 
@@ -9,7 +9,6 @@ The repository is structured around a **single source of truth**: every page is 
 - [`docs/reference.md`](docs/reference.md) — Compact single-page formula and property reference sheet.
 - [`docs/notation.md`](docs/notation.md) — Symbols, tensor configuration domains ($\Omega_0$ vs. $\Omega$), index conventions, and operators.
 - [`docs/chapters/01_kinematics.md`](docs/chapters/01_kinematics.md) — Chapter 1: Kinematics *(in progress)*.
-- [`scripts/`](scripts/README.md) — Reproducible Python scripts for generating figures/animations and numerically verifying derivations.
 
 ## Local Setup & Preview
 
@@ -24,9 +23,6 @@ uv run mkdocs serve
 
 # Run a strict production build (same check as CI)
 uv run mkdocs build --strict
-
-# Run a visualization / verification script
-uv run python scripts/<script_name>.py
 ```
 
 ## Web Deployment

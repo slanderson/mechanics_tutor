@@ -177,86 +177,16 @@ $$
 
 which recovers Green–Lagrange strain at $m = 2$, Biot (engineering stretch) strain at $m = 1$, logarithmic (Hencky) strain in the limit $m \to 0$ (via $\lim_{m \to 0} \frac{\lambda^m - 1}{m} = \ln\lambda$), and the material counterpart of Euler–Almansi strain $\frac{1}{2}(\mathbf{I} - \mathbf{C}^{-1})$ at $m = -2$.
 
-*Reproducible plot and numerical identity checks: `scripts/ch01_strain_measures.py`.*
-
 ---
 
-## 1.5 Polar Decomposition & Simple Shear
+## 1.5 Line, Area, and Volume Maps (Nanson's Formula)
 
-Any locally admissible deformation ($\det\mathbf{F} > 0$) breaks uniquely into a **pure stretch** along three mutually orthogonal material axes and a **rigid rotation**—and the two can be performed in either order:
+*Planned — mapping oriented surface patches ($\mathbf{n}\,dA = J\mathbf{F}^{-T}\mathbf{N}\,dA_0$) and volume derivatives ($\frac{\partial J}{\partial \mathbf{F}} = J\mathbf{F}^{-T}$).*
 
-$$
-\mathbf{F} = \mathbf{R}\mathbf{U} = \mathbf{V}\mathbf{R}
-$$
-
-Simple shear ($x_1 = X_1 + \gamma X_2,\; x_2 = X_2,\; x_3 = X_3$) is the clearest geometric illustration of this split. Slide the top edge of a unit square rightward by $\gamma$ while keeping its bottom edge fixed:
-
-![Simple shear evolution in reference and current configurations](../assets/ch01_simple_shear.gif)
-
-Watch the two panels together as $\gamma$ grows from $0$ to $2$:
-
-1. **Zero volume change, hidden rigid rotation:** The sheared parallelogram always has the same area as the starting square ($J = \det\mathbf{F} = 1$). Yet horizontal fibers stay flat while vertical fibers tip **clockwise**, so simple shear is *not* a pure stretch—it hides a clockwise rigid rotation ($\mathbf{R} \neq \mathbf{I}$).
-2. **Principal axes rotate apart (non-coaxiality):** For tiny shear, tension pulls along the $+45^\circ$ diagonal and compression acts along $135^\circ$. As $\gamma$ grows, the deformed tension axis $\mathbf{n}_1$ rotates **clockwise** toward the horizontal shear direction, while the reference fiber $\mathbf{N}_1$ that ends up stretching the most shifts **counterclockwise** toward vertical. Because the principal stretch directions change continuously with $\gamma$, successive increments of simple shear do not share the same stretch axes (they are *non-coaxial*).
-3. **Shear induces normal lengthening:** The dashed vertical centerline has zero vertical displacement, yet tilting it forces it to lengthen from $1$ to $\sqrt{1+\gamma^2}$—producing finite normal strains alongside shear strain.
-
-At a fixed snapshot ($\gamma = 1.5$, where the principal stretches are exactly $\lambda_1 = 2$ and $\lambda_2 = 0.5$), both polar paths land on the identical deformed shape:
-
-![Two equivalent polar decomposition paths for simple shear](../assets/ch01_polar_decomp.svg)
-
-* **Top path ($\mathbf{F} = \mathbf{R}\mathbf{U}$, stretch then rotate):** First stretch along the fixed reference axes $\mathbf{N}_1, \mathbf{N}_2$ (turning the circle into an ellipse with no rotation), then rotate rigidly clockwise by $\theta$ so $\mathbf{N}_i \mapsto \mathbf{n}_i$.
-* **Bottom path ($\mathbf{F} = \mathbf{V}\mathbf{R}$, rotate then stretch):** First rotate the undeformed square and circle rigidly clockwise by $\theta$ (zero distortion, carrying $\mathbf{N}_i \mapsto \mathbf{n}_i$), then apply the same stretches $\lambda_1, \lambda_2$ along the rotated axes $\mathbf{n}_1, \mathbf{n}_2$.
-
-### Computing Polar Decomposition in Practice
-
-Numerically, the polar factors follow directly from the singular value decomposition $\mathbf{F} = \mathbf{Q}_1 \boldsymbol{\Lambda} \mathbf{Q}_2^T$ (with $\det\mathbf{Q}_1 = \det\mathbf{Q}_2 = +1$):
-
-$$
-\mathbf{R} = \mathbf{Q}_1 \mathbf{Q}_2^T, \qquad \mathbf{U} = \mathbf{Q}_2 \boldsymbol{\Lambda} \mathbf{Q}_2^T, \qquad \mathbf{V} = \mathbf{Q}_1 \boldsymbol{\Lambda} \mathbf{Q}_1^T
-$$
-
-The diagonal entries of $\boldsymbol{\Lambda}$ are the principal stretches $\lambda_i$, the columns of $\mathbf{Q}_2$ are the reference axes $\mathbf{N}_i$, and the columns of $\mathbf{Q}_1 = \mathbf{R}\mathbf{Q}_2$ are the deformed axes $\mathbf{n}_i$.
-
-<details markdown="1">
-<summary>Closed-form formulas for 2D simple shear</summary>
-
-For the in-plane $2 \times 2$ block with $\gamma > 0$:
-
-$$
-\mathbf{F} = \begin{pmatrix} 1 & \gamma \\ 0 & 1 \end{pmatrix}, \qquad J = \det\mathbf{F} = 1
-$$
-
-The clockwise rigid rotation angle $\theta$, principal stretches $\lambda_{1,2}$, and maximum-stretch axis angles (measured counterclockwise from $+X_1$) are:
-
-$$
-\tan\theta = \frac{\gamma}{2}, \qquad \lambda_{1,2} = \frac{\sqrt{4 + \gamma^2} \pm \gamma}{2}, \qquad \phi_0 = 45^\circ + \frac{\theta}{2}, \qquad \phi = 45^\circ - \frac{\theta}{2}
-$$
-
-The resulting Green–Lagrange and Euler–Almansi strain tensors show the $O(\gamma^2)$ normal components explicitly:
-
-$$
-\mathbf{E} = \frac{1}{2}(\mathbf{C} - \mathbf{I}) = \begin{pmatrix} 0 & \gamma/2 \\ \gamma/2 & \gamma^2/2 \end{pmatrix}, \qquad \mathbf{e} = \frac{1}{2}(\mathbf{I} - \mathbf{b}^{-1}) = \begin{pmatrix} 0 & \gamma/2 \\ \gamma/2 & -\gamma^2/2 \end{pmatrix}
-$$
-
-</details>
-
-*Reproducible diagram, animation, and numerical verification: `scripts/ch01_simple_shear.py`.*
-
-## 1.6 Line, Area, and Volume Maps (Nanson's Formula)
-
-*Planned — derivation of $\mathbf{n}\,dA = J\mathbf{F}^{-T}\mathbf{N}\,dA_0$ and $\frac{\partial J}{\partial \mathbf{F}} = J\mathbf{F}^{-T}$ with geometric illustration.*
-
-## 1.7 Pull-Back & Push-Forward Operations
+## 1.6 Pull-Back & Push-Forward Operations
 
 *Planned — mapping tensors cleanly between $\Omega_0$ and $\Omega$, connecting $\mathbf{E} \leftrightarrow \mathbf{e}$ and $\mathbf{C} \leftrightarrow \mathbf{b}$.*
 
-## 1.8 Rate Kinematics ($\mathbf{L}, \mathbf{D}, \mathbf{W}$)
+## 1.7 Rate Kinematics & Frame Indifference
 
-*Planned — velocity gradient $\mathbf{L} = \dot{\mathbf{F}}\mathbf{F}^{-1} = \mathbf{D} + \mathbf{W}$, rate of volume change $\dot{J} = J\operatorname{tr}(\mathbf{D})$, and $\dot{\mathbf{E}} = \mathbf{F}^T\mathbf{D}\mathbf{F}$.*
-
-## 1.9 Isochoric–Volumetric Split
-
-*Planned — multiplicative decomposition $\mathbf{F} = J^{1/3}\bar{\mathbf{F}}$ and unimodular tensors $\bar{\mathbf{C}}, \bar{\mathbf{b}}$.*
-
-## 1.10 Frame Indifference (Objectivity) for Kinematics
-
-*Planned — transformation rules under superimposed rigid-body motions $\mathbf{x}^* = \mathbf{Q}(t)\mathbf{x} + \mathbf{c}(t)$.*
+*Planned — velocity gradient $\mathbf{L} = \dot{\mathbf{F}}\mathbf{F}^{-1} = \mathbf{D} + \mathbf{W}$, rate of volume change $\dot{J} = J\operatorname{tr}(\mathbf{D})$, $\dot{\mathbf{E}} = \mathbf{F}^T\mathbf{D}\mathbf{F}$, and transformation rules under rigid-body motions $\mathbf{x}^* = \mathbf{Q}(t)\mathbf{x} + \mathbf{c}(t)$.*
