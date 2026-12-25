@@ -53,7 +53,10 @@ Tracking which configuration each leg of a tensor lives in prevents most algebra
 | $\boldsymbol{\chi}$ | Motion (deformation) map | $\Omega_0 \to \Omega$ |
 | $\mathbf{X}, \mathbf{x}, \mathbf{u}$ | Reference position, current position, displacement | $\Omega_0$, $\Omega$, vector |
 | $\mathbf{F}$ | Deformation gradient ($\partial \mathbf{x} / \partial \mathbf{X}$) | Two-point ($\Omega_0 \to \Omega$) |
-| $J$ | Volume ratio ($\det \mathbf{F} = dV / dV_0$) | Scalar ($J > 0$) |
+| $J$ | Volume ratio ($\det \mathbf{F} = dv / dV$) | Scalar ($J > 0$) |
+| $dV, dv$ | Reference and current infinitesimal volume elements | Scalar |
+| $dA, da$ | Reference and current infinitesimal surface area elements | Scalar |
+| $\mathbf{N}, \mathbf{n}$ | Reference and current outward unit surface normals | $\Omega_0$, $\Omega$ |
 | $\mathbf{R}, \mathbf{U}, \mathbf{V}$ | Rotation, right stretch, left stretch ($\mathbf{F} = \mathbf{R}\mathbf{U} = \mathbf{V}\mathbf{R}$) | Two-point, $\Omega_0$, $\Omega$ |
 | $\mathbf{C}, \mathbf{b}$ | Right and left Cauchy–Green tensors | $\Omega_0$, $\Omega$ |
 | $\mathbf{E}, \mathbf{e}$ | Green–Lagrange and Euler–Almansi strain tensors | $\Omega_0$, $\Omega$ |

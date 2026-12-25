@@ -50,7 +50,7 @@ Concise single-page summary of definitions, identities, and key results develope
     * **Local volume ratio:**
 
         $$
-        J = \det \mathbf{F} = \frac{dV}{dV_0}
+        J = \det \mathbf{F} = \frac{dv}{dV}
         $$
 
         Physically, $J > 0$ (matter cannot invert or vanish). Incompressibility corresponds to $J = 1$.
@@ -157,3 +157,21 @@ Motivated by 1D additive "true strain" $d\varepsilon = d\ell / \ell \implies \va
         $$
 
         This allows finite-strain $J_2$ plasticity to carry over the additive small-strain radial return structure directly into principal log-strain space.
+
+### 1.5 Line, Area, and Volume Maps
+
+* **Line element:** $d\mathbf{x} = \mathbf{F}\,d\mathbf{X}$
+* **Volume element:** $dv = J\,dV$, with $J = \det\mathbf{F} > 0$
+* **Oriented area (Nanson's formula):**
+
+    $$
+    \mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA
+    $$
+
+    giving area ratio $\frac{da}{dA} = \|J\mathbf{F}^{-T}\mathbf{N}\|$ and unit normal $\mathbf{n} = \frac{\mathbf{F}^{-T}\mathbf{N}}{\|\mathbf{F}^{-T}\mathbf{N}\|}$.
+
+* **Related identity (derivative of $J$):**
+
+    $$
+    \frac{\partial J}{\partial \mathbf{F}} = J\mathbf{F}^{-T}
+    $$

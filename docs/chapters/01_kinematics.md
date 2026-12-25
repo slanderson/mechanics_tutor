@@ -41,7 +41,7 @@ $$
 * **Local volume ratio (Jacobian determinant):**
 
 $$
-J = \det \mathbf{F} = \frac{dV}{dV_0}
+J = \det \mathbf{F} = \frac{dv}{dV}
 $$
 
 Physical admissibility requires $J > 0$ (local orientation cannot invert and volume cannot collapse to zero). Isochoric (volume-preserving) deformation satisfies $J = 1$.
@@ -181,7 +181,51 @@ which recovers Green–Lagrange strain at $m = 2$, Biot (engineering stretch) st
 
 ## 1.5 Line, Area, and Volume Maps (Nanson's Formula)
 
-*Planned — mapping oriented surface patches ($\mathbf{n}\,dA = J\mathbf{F}^{-T}\mathbf{N}\,dA_0$) and volume derivatives ($\frac{\partial J}{\partial \mathbf{F}} = J\mathbf{F}^{-T}$).*
+Converting geometry, integrals, and boundary conditions between the reference configuration ($\Omega_0$) and current configuration ($\Omega$) relies on three transformation rules—all built directly from $\mathbf{F}$:
+
+| Geometric Object | Reference ($\Omega_0$) | Current ($\Omega$) | Mapping Rule |
+| --- | --- | --- | --- |
+| **Line element** | $d\mathbf{X}$ | $d\mathbf{x}$ | $d\mathbf{x} = \mathbf{F}\,d\mathbf{X}$ |
+| **Volume element** | $dV$ | $dv$ | $dv = J\,dV$, where $J = \det\mathbf{F}$ |
+| **Oriented area patch** | $\mathbf{N}\,dA$ | $\mathbf{n}\,da$ | $\mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA$ *(Nanson's formula)* |
+
+Here $\mathbf{N}$ and $\mathbf{n}$ are outward unit normal vectors, while $dA$ and $da$ are the corresponding infinitesimal patch areas.
+
+![Geometric intuition for Nanson's formula](../assets/ch01_nanson_maps.svg)
+
+### Why Oriented Areas Transform by $J\mathbf{F}^{-T}$
+
+* **Direction ($\mathbf{F}^{-T}\mathbf{N}$):** Surface normals are not material fibers—they are defined by staying perpendicular to every tangent vector in the surface (**Panel A**). Material tangents map forward as $d\mathbf{x}_t = \mathbf{F}\,d\mathbf{X}_t$, so preserving orthogonality requires:
+
+    $$
+    \mathbf{N} \cdot d\mathbf{X}_t = 0 \quad\Longrightarrow\quad (\mathbf{F}^{-T}\mathbf{N}) \cdot (\mathbf{F}\,d\mathbf{X}_t) = 0
+    $$
+
+    Because $\mathbf{F}^{-1}$ cancels $\mathbf{F}$, the deformed normal direction is $\mathbf{n} \propto \mathbf{F}^{-T}\mathbf{N}$ (not $\mathbf{F}\mathbf{N}$, which generally tilts off-normal under shear).
+
+* **Magnitude ($J$, Nanson's formula):** Consider an infinitesimal prism erected on the base patch with an arbitrary edge $d\mathbf{X}_3$ (**Panel B**). Using volume $=$ base area $\times$ perpendicular height, $dv = (\mathbf{n}\,da)\cdot(\mathbf{F}\,d\mathbf{X}_3) = (\mathbf{F}^T\mathbf{n}\,da)\cdot d\mathbf{X}_3$ must equal $J\,dV = J(\mathbf{N}\,dA)\cdot d\mathbf{X}_3$ for every $d\mathbf{X}_3$. Matching coefficients yields **Nanson's formula**:
+
+    $$
+    \mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA
+    $$
+
+* **Area ratio and unit normal:** In general $\mathbf{F}^{-T}\mathbf{N}$ is not a unit vector. Taking the norm gives the local area ratio, and normalizing recovers $\mathbf{n}$:
+
+    $$
+    \frac{da}{dA} = \left\|J\mathbf{F}^{-T}\mathbf{N}\right\|, \qquad \mathbf{n} = \frac{\mathbf{F}^{-T}\mathbf{N}}{\left\|\mathbf{F}^{-T}\mathbf{N}\right\|}
+    $$
+
+    As a sanity check, for a pure axis-aligned stretch $(\lambda_1, \lambda_2, \lambda_3)$, a face normal to axis $1$ scales in area by $J / \lambda_1 = \lambda_2\lambda_3$.
+
+### Related Identity: Derivative of the Volume Ratio
+
+The same cofactor tensor $J\mathbf{F}^{-T}$ gives the derivative of $J = \det\mathbf{F}$ with respect to the deformation gradient:
+
+$$
+\frac{\partial J}{\partial \mathbf{F}} = J\mathbf{F}^{-T}
+$$
+
+Together, Nanson's formula and $\frac{\partial J}{\partial \mathbf{F}}$ bridge directly into stress transformations (Chapter 2) and volumetric terms in hyperelastic constitutive models (Chapter 3).
 
 ## 1.6 Pull-Back & Push-Forward Operations
 
