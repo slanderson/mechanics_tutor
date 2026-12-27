@@ -175,3 +175,16 @@ Motivated by 1D additive "true strain" $d\varepsilon = d\ell / \ell \implies \va
     $$
     \frac{\partial J}{\partial \mathbf{F}} = J\mathbf{F}^{-T}
     $$
+
+### 1.6 Pull-Back & Push-Forward
+
+| Object | Push-forward ($\Omega_0 \to \Omega$) | Pull-back ($\Omega \to \Omega_0$) |
+| --- | --- | --- |
+| Line / tangent vector | $\mathbf{F}\,(\,\cdot\,)$ | $\mathbf{F}^{-1}(\,\cdot\,)$ |
+| Gradient / normal vector | $\mathbf{F}^{-T}(\,\cdot\,)$ | $\mathbf{F}^{T}(\,\cdot\,)$ |
+| Metric-flavor tensor (*covariant*) | $\mathbf{F}^{-T}(\,\cdot\,)\mathbf{F}^{-1}$ | $\mathbf{F}^{T}(\,\cdot\,)\mathbf{F}$ |
+| Dual / flux-flavor tensor (*contravariant*) | $\mathbf{F}(\,\cdot\,)\mathbf{F}^{T}$ | $\mathbf{F}^{-1}(\,\cdot\,)\mathbf{F}^{-T}$ |
+
+* **Key pairs:** $\mathbf{C} \leftrightarrow \mathbf{I}$, $\mathbf{I} \leftrightarrow \mathbf{b}^{-1}$, $\mathbf{E} \leftrightarrow \mathbf{e}$, and $\dot{\mathbf{E}} \leftrightarrow \mathbf{D}$ (*covariant*); $\mathbf{I} \leftrightarrow \mathbf{b}$, $\mathbf{C}^{-1} \leftrightarrow \mathbf{I}$, and $\mathbf{S} \leftrightarrow \boldsymbol{\tau}$ (*contravariant*).
+* **Invariant dual contraction:** Contraction of a dual pair cancels $\mathbf{F}$ (e.g., $\mathbf{S}:\dot{\mathbf{E}} = \boldsymbol{\tau}:\mathbf{D}$).
+* **Caveat:** Logarithmic strains relate by rigid rotation $\mathbf{R}$ ($\boldsymbol{\varepsilon} = \mathbf{R}\,\mathbf{E}^{(0)}\,\mathbf{R}^T$), not $\mathbf{F}$-pull-back.

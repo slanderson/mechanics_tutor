@@ -229,7 +229,50 @@ Together, Nanson's formula and $\frac{\partial J}{\partial \mathbf{F}}$ bridge d
 
 ## 1.6 Pull-Back & Push-Forward Operations
 
-*Planned — mapping tensors cleanly between $\Omega_0$ and $\Omega$, connecting $\mathbf{E} \leftrightarrow \mathbf{e}$ and $\mathbf{C} \leftrightarrow \mathbf{b}$.*
+Rather than treating reference and spatial tensors as unrelated definitions, finite-strain continuum mechanics connects them through two inverse transport operations:
+
+* **Push-forward ($\Omega_0 \to \Omega$):** expresses a reference object in the current configuration.
+* **Pull-back ($\Omega \to \Omega_0$):** expresses a current object in the reference configuration.
+
+![Pull-back and push-forward transport map between Ω₀ and Ω](../assets/ch01_pullback_pushforward.svg)
+
+### Vectors: Two Basic Rules
+
+* **Line / tangent elements** push forward with $\mathbf{F}$:
+
+    $$
+    d\mathbf{x} = \mathbf{F}\,d\mathbf{X}, \qquad d\mathbf{X} = \mathbf{F}^{-1}d\mathbf{x}
+    $$
+
+* **Gradients / surface normals** push forward with $\mathbf{F}^{-T}$ (matching Nanson's normal direction, since a gradient $\nabla\psi$ is normal to level surfaces of $\psi$):
+
+    $$
+    \nabla\psi = \mathbf{F}^{-T}\nabla_0\psi, \qquad \nabla_0\psi = \mathbf{F}^{T}\nabla\psi
+    $$
+
+### Second-Order Tensors: Two Dual Flavors
+
+The right transformation rule for a second-order tensor depends on what it acts on:
+
+* **Strain / metric flavor (*covariant*):** Acts on two line elements ($d\mathbf{X}_1^T (\cdot)\, d\mathbf{X}_2$ or $d\mathbf{x}_1^T (\cdot)\, d\mathbf{x}_2$) to produce an invariant length or angle measurement. Pulling back uses $\mathbf{F}^T(\,\cdot\,)\mathbf{F}$, and pushing forward uses $\mathbf{F}^{-T}(\,\cdot\,)\mathbf{F}^{-1}$.
+* **Dual / flux flavor (*contravariant*):** Acts on normals or gradients, and pairs with a strain-flavor tensor under double contraction (`:`) so the factors of $\mathbf{F}$ cancel to leave an invariant scalar. Pushing forward uses $\mathbf{F}(\,\cdot\,)\mathbf{F}^T$, and pulling back uses $\mathbf{F}^{-1}(\,\cdot\,)\mathbf{F}^{-T}$.
+
+### Concrete Tensor Pairs
+
+| Flavor | Reference ($\Omega_0$) | Current ($\Omega$) | Transport Check | Shared Geometric Meaning |
+| --- | --- | --- | --- | --- |
+| Metric (*covariant*) | $\mathbf{C} = \mathbf{F}^T\mathbf{F}$ | $\mathbf{I}$ | $\mathbf{C} = \mathbf{F}^T\mathbf{I}\,\mathbf{F}$ | Deformed squared length $\|d\mathbf{x}\|^2$ |
+| Metric (*covariant*) | $\mathbf{I}$ | $\mathbf{b}^{-1} = \mathbf{F}^{-T}\mathbf{F}^{-1}$ | $\mathbf{b}^{-1} = \mathbf{F}^{-T}\mathbf{I}\,\mathbf{F}^{-1}$ | Reference squared length $\|d\mathbf{X}\|^2$ |
+| Metric (*covariant*) | $\mathbf{E} = \tfrac{1}{2}(\mathbf{F}^T\mathbf{F} - \mathbf{I})$ | $\mathbf{e} = \tfrac{1}{2}(\mathbf{I} - \mathbf{F}^{-T}\mathbf{F}^{-1})$ | $\mathbf{e} = \mathbf{F}^{-T}\mathbf{E}\,\mathbf{F}^{-1}$ | Change in dot product $d\mathbf{x}_1 \cdot d\mathbf{x}_2 - d\mathbf{X}_1 \cdot d\mathbf{X}_2$ |
+| Dual (*contravariant*) | $\mathbf{I}$ | $\mathbf{b} = \mathbf{F}\mathbf{F}^T$ | $\mathbf{b} = \mathbf{F}\mathbf{I}\,\mathbf{F}^T$ | Reference gradient squared length $\|\nabla_0\psi\|^2$ |
+| Dual (*contravariant*) | $\mathbf{C}^{-1} = \mathbf{F}^{-1}\mathbf{F}^{-T}$ | $\mathbf{I}$ | $\mathbf{C}^{-1} = \mathbf{F}^{-1}\mathbf{I}\,\mathbf{F}^{-T}$ | Deformed normal/gradient length — e.g., $(da/dA)^2 = J^2\,\mathbf{N}^T\mathbf{C}^{-1}\mathbf{N}$ |
+
+The same pattern extends directly to upcoming chapters: strain rates $\dot{\mathbf{E}} \leftrightarrow \mathbf{D}$ belong to the metric flavor (Section 1.7), while stresses $\mathbf{S} \leftrightarrow \boldsymbol{\tau}$ belong to the dual flavor (Chapter 2), ensuring $\mathbf{S}:\dot{\mathbf{E}} = \boldsymbol{\tau}:\mathbf{D}$.
+
+### Two-Point Tensors & Non-$\mathbf{F}$ Caveat
+
+* **Two-point tensors ($\mathbf{F}, \mathbf{P}$):** Because they carry one leg in $\Omega$ and one leg in $\Omega_0$, transforming only one leg converts between full-reference, two-point, and full-spatial representations (for example, $\mathbf{P} = \mathbf{F}\mathbf{S} = \boldsymbol{\tau}\mathbf{F}^{-T}$ in Chapter 2).
+* **Rotation-related tensors:** Not every reference/spatial pair transforms via $\mathbf{F}$. Logarithmic (Hencky) strains ($\mathbf{E}^{(0)} = \ln\mathbf{U}$ and $\boldsymbol{\varepsilon} = \ln\mathbf{V}$) live on the orthonormal principal-stretch frames and are related purely by the rigid rotation $\mathbf{R}$: $\boldsymbol{\varepsilon} = \mathbf{R}\,\mathbf{E}^{(0)}\,\mathbf{R}^T$.
 
 ## 1.7 Rate Kinematics & Frame Indifference
 
