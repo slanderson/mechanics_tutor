@@ -188,3 +188,26 @@ Motivated by 1D additive "true strain" $d\varepsilon = d\ell / \ell \implies \va
 * **Key pairs:** $\mathbf{C} \leftrightarrow \mathbf{I}$, $\mathbf{I} \leftrightarrow \mathbf{b}^{-1}$, $\mathbf{E} \leftrightarrow \mathbf{e}$, and $\dot{\mathbf{E}} \leftrightarrow \mathbf{D}$ (*covariant*); $\mathbf{I} \leftrightarrow \mathbf{b}$, $\mathbf{C}^{-1} \leftrightarrow \mathbf{I}$, and $\mathbf{S} \leftrightarrow \boldsymbol{\tau}$ (*contravariant*).
 * **Invariant dual contraction:** Contraction of a dual pair cancels $\mathbf{F}$ (e.g., $\mathbf{S}:\dot{\mathbf{E}} = \boldsymbol{\tau}:\mathbf{D}$).
 * **Caveat:** Logarithmic strains relate by rigid rotation $\mathbf{R}$ ($\boldsymbol{\varepsilon} = \mathbf{R}\,\mathbf{E}^{(0)}\,\mathbf{R}^T$), not $\mathbf{F}$-pull-back.
+
+### 1.7 Rate Kinematics & Frame Indifference
+
+* **Spatial velocity gradient:** $\mathbf{L} = \nabla\mathbf{v} = \dot{\mathbf{F}}\mathbf{F}^{-1}$ (with $\frac{d}{dt}(d\mathbf{x}) = \mathbf{L}\,d\mathbf{x}$).
+* **Additive split ($\mathbf{L} = \mathbf{D} + \mathbf{W}$):**
+
+    $$
+    \mathbf{D} = \frac{1}{2}(\mathbf{L} + \mathbf{L}^T) \quad (\text{rate of deformation}), \qquad \mathbf{W} = \frac{1}{2}(\mathbf{L} - \mathbf{L}^T) \quad (\text{spin tensor})
+    $$
+
+* **Rate identities (spin $\mathbf{W}$ drops out):**
+
+    $$
+    \dot{J} = J\operatorname{tr}(\mathbf{D}) = J\,(\nabla \cdot \mathbf{v}), \qquad \dot{\mathbf{E}} = \mathbf{F}^T\mathbf{D}\,\mathbf{F}
+    $$
+
+* **Objectivity under $\mathbf{x}^*(t) = \mathbf{Q}(t)\mathbf{x}(t) + \mathbf{c}(t)$ ($\mathbf{F}^* = \mathbf{Q}\mathbf{F}$):**
+
+| Class | Tensors | Transformation | Objective? |
+| --- | --- | --- | --- |
+| Material ($\Omega_0$) | $\mathbf{C}, \mathbf{E}, \dot{\mathbf{E}}$ | $\mathbf{A}^* = \mathbf{A}$ | Yes |
+| Spatial stretching ($\Omega$) | $\mathbf{b}, \mathbf{e}, \mathbf{D}$ | $\mathbf{a}^* = \mathbf{Q}\mathbf{a}\mathbf{Q}^T$ | Yes |
+| Spin / velocity gradient ($\Omega$) | $\mathbf{L}, \mathbf{W}$ | $\mathbf{Q}(\cdot)\mathbf{Q}^T + \dot{\mathbf{Q}}\mathbf{Q}^T$ | No |

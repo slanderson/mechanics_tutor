@@ -276,4 +276,90 @@ The same pattern extends directly to upcoming chapters: strain rates $\dot{\math
 
 ## 1.7 Rate Kinematics & Frame Indifference
 
-*Planned — velocity gradient $\mathbf{L} = \dot{\mathbf{F}}\mathbf{F}^{-1} = \mathbf{D} + \mathbf{W}$, rate of volume change $\dot{J} = J\operatorname{tr}(\mathbf{D})$, $\dot{\mathbf{E}} = \mathbf{F}^T\mathbf{D}\mathbf{F}$, and transformation rules under rigid-body motions $\mathbf{x}^* = \mathbf{Q}(t)\mathbf{x} + \mathbf{c}(t)$.*
+Rate kinematics extends the snapshot comparisons of $\Omega_0$ and $\Omega$ to instantaneous velocities, volume-change rates, and strain rates. Frame indifference (objectivity) then establishes which of those objects are independent of a moving or spinning observer.
+
+![Rate kinematics and frame indifference overview](../assets/ch01_rates_objectivity.svg)
+
+### Spatial Velocity Gradient ($\mathbf{L}$)
+
+Let $\mathbf{v}(\mathbf{x}, t) = \dot{\mathbf{x}}$ be the particle velocity field (material time derivative holding $\mathbf{X}$ fixed). The **spatial velocity gradient** is defined as the Jacobian of velocity with respect to current spatial coordinates $\mathbf{x}$:
+
+$$
+\mathbf{L} \equiv \nabla\mathbf{v} = \frac{\partial \mathbf{v}}{\partial \mathbf{x}}, \qquad L_{ij} = \frac{\partial v_i}{\partial x_j}
+$$
+
+Two direct consequences follow:
+
+* **Link to $\dot{\mathbf{F}}$:** Swapping time and reference derivatives on $\mathbf{F} = \frac{\partial \mathbf{x}}{\partial \mathbf{X}}$ and applying the chain rule gives $\dot{\mathbf{F}} = \frac{\partial \mathbf{v}}{\partial \mathbf{X}} = \frac{\partial \mathbf{v}}{\partial \mathbf{x}}\frac{\partial \mathbf{x}}{\partial \mathbf{X}} = \mathbf{L}\mathbf{F}$, so:
+
+    $$
+    \mathbf{L} = \dot{\mathbf{F}}\mathbf{F}^{-1}
+    $$
+
+* **Evolution of line elements:** Differentiating $d\mathbf{x}(t) = \mathbf{F}(t)\,d\mathbf{X}$ (with fixed $d\mathbf{X}$) and substituting $d\mathbf{X} = \mathbf{F}^{-1}d\mathbf{x}$ yields $\frac{d}{dt}(d\mathbf{x}) = \mathbf{L}\,d\mathbf{x}$.
+
+### Stretching vs. Spin ($\mathbf{L} = \mathbf{D} + \mathbf{W}$)
+
+Any velocity gradient decomposes uniquely into a symmetric **rate of deformation** ($\mathbf{D}$) and a skew-symmetric **spin tensor** ($\mathbf{W}$):
+
+$$
+\mathbf{L} = \mathbf{D} + \mathbf{W}, \qquad \mathbf{D} \equiv \frac{1}{2}(\mathbf{L} + \mathbf{L}^T), \qquad \mathbf{W} \equiv \frac{1}{2}(\mathbf{L} - \mathbf{L}^T)
+$$
+
+* **Rate of deformation ($\mathbf{D}$, symmetric):** Pure instantaneous stretching and shearing; vanishes under rigid-body motion.
+* **Spin tensor ($\mathbf{W}$, skew-symmetric):** Pure instantaneous rigid rotation; produces zero change in fiber lengths or volume.
+
+Why is polar decomposition multiplicative ($\mathbf{F} = \mathbf{R}\mathbf{U}$) while the rate split is additive ($\mathbf{L} = \mathbf{D} + \mathbf{W}$)? Over an infinitesimal step $\Delta t$, factoring $\Delta\mathbf{F} = \Delta\mathbf{R}\,\Delta\mathbf{U}$ with $\Delta\mathbf{R} = \mathbf{I} + \mathbf{W}\,\Delta t$ and $\Delta\mathbf{U} = \mathbf{I} + \mathbf{D}\,\Delta t$ gives $\Delta\mathbf{F} = \mathbf{I} + (\mathbf{D} + \mathbf{W})\,\Delta t + O(\Delta t^2)$: the non-commuting cross term $\mathbf{W}\mathbf{D}\,\Delta t^2$ vanishes to first order.
+
+### Key Rate Identities
+
+In both identities below, the skew-symmetric spin $\mathbf{W}$ drops out completely:
+
+* **Rate of volume change ($\dot{J}$):** Applying the chain rule to $J = \det\mathbf{F}$ and substituting $\frac{\partial J}{\partial \mathbf{F}} = J\mathbf{F}^{-T}$ (Section 1.5), $\mathbf{A}:\mathbf{B} = \operatorname{tr}(\mathbf{A}^T\mathbf{B})$, $\operatorname{tr}(\mathbf{F}^{-1}\dot{\mathbf{F}}) = \operatorname{tr}(\dot{\mathbf{F}}\mathbf{F}^{-1}) = \operatorname{tr}(\mathbf{L})$, and $\operatorname{tr}(\mathbf{W}) = 0$:
+
+    $$
+    \dot{J} = \frac{\partial J}{\partial \mathbf{F}} : \dot{\mathbf{F}} = J\operatorname{tr}(\mathbf{L}) = J\operatorname{tr}(\mathbf{D}) = J\,(\nabla \cdot \mathbf{v})
+    $$
+
+    Isochoric (volume-preserving) motion satisfies $\operatorname{tr}(\mathbf{D}) = \nabla\cdot\mathbf{v} = 0$.
+
+* **Green–Lagrange strain rate ($\dot{\mathbf{E}}$):** Differentiating $\mathbf{E} = \frac{1}{2}(\mathbf{F}^T\mathbf{F} - \mathbf{I})$ and substituting $\dot{\mathbf{F}} = \mathbf{L}\mathbf{F}$ gives:
+
+    $$
+    \dot{\mathbf{E}} = \frac{1}{2}\!\left(\dot{\mathbf{F}}^T\mathbf{F} + \mathbf{F}^T\dot{\mathbf{F}}\right) = \mathbf{F}^T\mathbf{D}\,\mathbf{F}
+    $$
+
+    This places $\dot{\mathbf{E}} \leftrightarrow \mathbf{D}$ in the metric-flavor (*covariant*) pull-back family from Section 1.6.
+
+### Frame Indifference (Objectivity)
+
+Superimpose a moving, rigidly rotating observer frame:
+
+$$
+\mathbf{x}^*(t) = \mathbf{Q}(t)\mathbf{x}(t) + \mathbf{c}(t), \qquad \mathbf{Q}(t) \in SO(3)
+$$
+
+Because reference labels $\mathbf{X}$ are unaffected, $\mathbf{F}^* = \mathbf{Q}(t)\mathbf{F}$. A tensor is **objective (frame-indifferent)** if:
+
+* **Material tensors ($\Omega_0$)** are invariant: $\mathbf{A}^* = \mathbf{A}$.
+* **Spatial tensors ($\Omega$)** simply rotate with the observer: $\mathbf{a}^* = \mathbf{Q}\mathbf{a}\mathbf{Q}^T$.
+
+Differentiating $\mathbf{F}^* = \mathbf{Q}\mathbf{F}$ produces $\mathbf{L}^* = \dot{\mathbf{F}}^*(\mathbf{F}^*)^{-1} = \mathbf{Q}\mathbf{L}\mathbf{Q}^T + \dot{\mathbf{Q}}\mathbf{Q}^T$. Because $\dot{\mathbf{Q}}\mathbf{Q}^T$ is skew-symmetric (from differentiating $\mathbf{Q}\mathbf{Q}^T = \mathbf{I}$), it cancels in the symmetric part $\mathbf{D}^*$ but remains in the skew part $\mathbf{W}^*$:
+
+| Tensor | Definition | Under $\mathbf{x}^* = \mathbf{Q}(t)\mathbf{x} + \mathbf{c}(t)$ | Objective? |
+| --- | --- | --- | --- |
+| $\mathbf{F}$ | $\partial \mathbf{x} / \partial \mathbf{X}$ | $\mathbf{F}^* = \mathbf{Q}\mathbf{F}$ | Two-point (rotates on left) |
+| $\mathbf{C}$ | $\mathbf{F}^T\mathbf{F}$ | $\mathbf{C}^* = \mathbf{C}$ | Yes (material invariant) |
+| $\mathbf{E}$ | $\tfrac{1}{2}(\mathbf{F}^T\mathbf{F} - \mathbf{I})$ | $\mathbf{E}^* = \mathbf{E}$ | Yes (material invariant) |
+| $\dot{\mathbf{E}}$ | $\mathbf{F}^T\mathbf{D}\,\mathbf{F}$ | $\dot{\mathbf{E}}^* = \dot{\mathbf{E}}$ | Yes (material invariant) |
+| $\mathbf{b}$ | $\mathbf{F}\mathbf{F}^T$ | $\mathbf{b}^* = \mathbf{Q}\mathbf{b}\mathbf{Q}^T$ | Yes (spatial) |
+| $\mathbf{e}$ | $\tfrac{1}{2}(\mathbf{I} - \mathbf{F}^{-T}\mathbf{F}^{-1})$ | $\mathbf{e}^* = \mathbf{Q}\mathbf{e}\mathbf{Q}^T$ | Yes (spatial) |
+| $\mathbf{D}$ | $\tfrac{1}{2}(\mathbf{L} + \mathbf{L}^T)$ | $\mathbf{D}^* = \mathbf{Q}\mathbf{D}\mathbf{Q}^T$ | Yes (spatial) |
+| $\mathbf{L}$ | $\nabla\mathbf{v} = \dot{\mathbf{F}}\mathbf{F}^{-1}$ | $\mathbf{L}^* = \mathbf{Q}\mathbf{L}\mathbf{Q}^T + \dot{\mathbf{Q}}\mathbf{Q}^T$ | **No** |
+| $\mathbf{W}$ | $\tfrac{1}{2}(\mathbf{L} - \mathbf{L}^T)$ | $\mathbf{W}^* = \mathbf{Q}\mathbf{W}\mathbf{Q}^T + \dot{\mathbf{Q}}\mathbf{Q}^T$ | **No** |
+
+### Bridge to Upcoming Chapters
+
+* **Chapter 2 (Stress Power):** $\dot{\mathbf{E}} = \mathbf{F}^T\mathbf{D}\,\mathbf{F}$ yields work-conjugate stress–strain-rate pairs ($\boldsymbol{\tau}:\mathbf{D} = \mathbf{S}:\dot{\mathbf{E}} = \mathbf{P}:\dot{\mathbf{F}}$).
+* **Chapter 3 (Hyperelasticity):** Objectivity $\psi(\mathbf{Q}\mathbf{F}) = \psi(\mathbf{F})$ forces strain energy to depend on $\mathbf{F}$ only through $\mathbf{C} = \mathbf{F}^T\mathbf{F}$.
+* **Chapter 5 (Finite-Strain Plasticity):** Non-objectivity of ordinary spatial time derivatives motivates invariant/multiplicative formulations ($\mathbf{F} = \mathbf{F}^e\mathbf{F}^p$) or spin-corrected objective stress rates.
