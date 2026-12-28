@@ -1,0 +1,87 @@
+# Chapter 2: Stress & Balance Laws
+
+Chapter 1 described how a body moves and deforms without mentioning forces. This chapter introduces the four finite-strain stress tensors, links them to strain rates through mechanical power (work conjugacy), and writes the strong and weak forms of momentum balance in both the current ($\Omega$, Updated Lagrangian) and reference ($\Omega_0$, Total Lagrangian) configurations.
+
+---
+
+## 2.1 Finite-Strain Stress Tensors ($\boldsymbol{\sigma}, \mathbf{P}, \mathbf{S}, \boldsymbol{\tau}$)
+
+When deformation is large, surface patches stretch, tilt, and rotate ($da \neq dA$, $\mathbf{n} \neq \mathbf{N}$). Defining stress therefore requires two bookkeeping choices: **which area** to divide force by ($da$ vs. $dA$), and **which configuration** holds the force vector ($d\mathbf{f} \in \Omega$ vs. pulled-back $d\mathbf{f}_0 = \mathbf{F}^{-1}d\mathbf{f} \in \Omega_0$).
+
+![Four finite-strain stress tensors and their relationships](../assets/ch02_stress_measures.svg)
+
+### Cauchy Stress ($\boldsymbol{\sigma}$)
+
+On a deformed internal cut with outward unit normal $\mathbf{n}$ and area $da$, the actual physical force $d\mathbf{f}$ defines the Cauchy traction vector $\mathbf{t} = d\mathbf{f}/da$ and the **Cauchy ("true") stress tensor** $\boldsymbol{\sigma}$ ($\Omega \to \Omega$):
+
+$$
+d\mathbf{f} = \mathbf{t}\,da = \boldsymbol{\sigma}\mathbf{n}\,da
+$$
+
+$\boldsymbol{\sigma}$ is symmetric ($\boldsymbol{\sigma} = \boldsymbol{\sigma}^T$, from angular momentum balance in Section 2.3) and spatial-objective ($\boldsymbol{\sigma}^* = \mathbf{Q}\boldsymbol{\sigma}\mathbf{Q}^T$). Its practical drawback is that integrals over $\partial\Omega$ depend on the unknown deformed geometry.
+
+### First Piola–Kirchhoff Stress ($\mathbf{P}$)
+
+To integrate force balance over the known reference configuration $\Omega_0$, divide the **same actual spatial force** $d\mathbf{f}$ on a mapped material patch ($dA \mapsto da$) by its reference area $dA$: $d\mathbf{f} = \mathbf{P}\mathbf{N}\,dA$. Substituting Nanson's formula $\mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA$ (where $J = \det\mathbf{F} = dv/dV$) into $d\mathbf{f} = \boldsymbol{\sigma}\mathbf{n}\,da$ gives:
+
+$$
+\mathbf{P} = J\boldsymbol{\sigma}\mathbf{F}^{-T}, \qquad \boldsymbol{\sigma} = \frac{1}{J}\mathbf{P}\mathbf{F}^T
+$$
+
+* **Two-point tensor ($\Omega_0 \to \Omega$):** Maps a reference normal $\mathbf{N} \in \Omega_0$ to a spatial force vector $d\mathbf{f} \in \Omega$.
+* **Unsymmetric:** Symmetry of $J\boldsymbol{\sigma}$ yields $\mathbf{P}\mathbf{F}^T = \mathbf{F}\mathbf{P}^T$ rather than $\mathbf{P} = \mathbf{P}^T$.
+* **Observer rotation:** Under $\mathbf{x}^* = \mathbf{Q}(t)\mathbf{x} + \mathbf{c}(t)$, $\mathbf{P}^* = \mathbf{Q}\mathbf{P}$ (rotates on the left, like $\mathbf{F}$).
+* **Role:** Natural stress for equilibrium on $\Omega_0$ (Total Lagrangian) and direct derivative $\mathbf{P} = \partial\psi/\partial\mathbf{F}$ in hyperelasticity (Chapter 3).
+
+### Second Piola–Kirchhoff Stress ($\mathbf{S}$)
+
+Pulling the spatial force vector itself back to the reference configuration ($d\mathbf{f}_0 \equiv \mathbf{F}^{-1}d\mathbf{f} = \mathbf{S}\mathbf{N}\,dA$) yields a purely material stress ($\Omega_0 \to \Omega_0$):
+
+$$
+\mathbf{S} = \mathbf{F}^{-1}\mathbf{P} = J\mathbf{F}^{-1}\boldsymbol{\sigma}\mathbf{F}^{-T}, \qquad \mathbf{P} = \mathbf{F}\mathbf{S}
+$$
+
+* **Symmetric ($\mathbf{S} = \mathbf{S}^T$):** Inherited directly from $\boldsymbol{\sigma} = \boldsymbol{\sigma}^T$.
+* **Material-invariant ($\mathbf{S}^* = \mathbf{S}$):** Under $\mathbf{F}^* = \mathbf{Q}\mathbf{F}$ and $\boldsymbol{\sigma}^* = \mathbf{Q}\boldsymbol{\sigma}\mathbf{Q}^T$, all $\mathbf{Q}$ factors cancel.
+* **Role:** Although $d\mathbf{f}_0$ is a pulled-back pseudo-force rather than a directly measured load, $\mathbf{S}$ is the cleanest stress for material constitutive laws $\mathbf{S}(\mathbf{C})$ or $\mathbf{S}(\mathbf{E})$ in Total Lagrangian formulations.
+
+### Kirchhoff Stress ($\boldsymbol{\tau}$)
+
+Scaling Cauchy stress by the volume ratio $J = \det\mathbf{F} = dv/dV$ defines the **Kirchhoff stress** ($\Omega \to \Omega$):
+
+$$
+\boldsymbol{\tau} \equiv J\boldsymbol{\sigma} = \mathbf{F}\mathbf{S}\mathbf{F}^T, \qquad \mathbf{S} = \mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T}, \qquad \mathbf{P} = \boldsymbol{\tau}\mathbf{F}^{-T}
+$$
+
+Removing the factor of $J$ makes $\mathbf{S} \leftrightarrow \boldsymbol{\tau}$ an exact dual (*contravariant*) push-forward / pull-back pair (Section 1.6). $\boldsymbol{\tau}$ is symmetric, spatial-objective ($\boldsymbol{\tau}^* = \mathbf{Q}\boldsymbol{\tau}\mathbf{Q}^T$), and widely used in Updated Lagrangian and finite-strain plasticity formulations (Chapter 5).
+
+### Geometric Example: Bent Cantilever Tip Element
+
+Consider a cantilevered beam with one element through the thickness that bends so the tip element translates into previously empty air, rotates $30^\circ$ clockwise, stretches axially ($\lambda_1 = 1.25$), and thins ($\lambda_2 = 0.80$, $J = 1$) under a follower tension load $d\mathbf{f}$ normal to the deformed tip face:
+
+![Cantilever tip element showing σ, P, and S](../assets/ch02_cantilever_tip.svg)
+
+* **Same material particles ($\mathbf{X} \mapsto \mathbf{x}$):** $\mathbf{P}(\mathbf{X})$ and $\mathbf{S}(\mathbf{X})$ always stay attached to the *same* material element and painted tip patch $dA \mapsto da$ — never whatever unrelated particle sat at the deformed spatial coordinate at $t = 0$.
+* **Why $\mathbf{P}$ is unsymmetric:** $\mathbf{P}$ keeps the real $-30^\circ$ force vector $d\mathbf{f}$ acting on the horizontal-normal reference face $\mathbf{N}$, producing both $P_{11}$ and $P_{21} \neq 0$ while the traction-free top/bottom faces force $P_{12} = 0$.
+* **Why $\mathbf{S}$ ignores rotation:** Applying $\mathbf{F}^{-1}$ un-rotates $d\mathbf{f}$ by $+30^\circ$ back to horizontal and scales by $1/\lambda_1$, recovering a purely diagonal, rotation-blind stress $\mathbf{S} = \operatorname{diag}(0.64\sigma, 0)$.
+
+### Summary Comparison
+
+| Stress Tensor | Formula | Domain | Symmetric? | Under $\mathbf{x}^* = \mathbf{Q}\mathbf{x} + \mathbf{c}$ | Primary Role |
+| --- | --- | --- | --- | --- | --- |
+| **Cauchy** ($\boldsymbol{\sigma}$) | $d\mathbf{f} = \boldsymbol{\sigma}\mathbf{n}\,da$ | Spatial ($\Omega \to \Omega$) | Yes | $\mathbf{Q}\boldsymbol{\sigma}\mathbf{Q}^T$ | True physical stress; spatial equilibrium |
+| **Kirchhoff** ($\boldsymbol{\tau}$) | $J\boldsymbol{\sigma} = \mathbf{F}\mathbf{S}\mathbf{F}^T$ | Spatial ($\Omega \to \Omega$) | Yes | $\mathbf{Q}\boldsymbol{\tau}\mathbf{Q}^T$ | Push-forward of $\mathbf{S}$; plasticity & Updated Lagrangian |
+| **1st PK** ($\mathbf{P}$) | $J\boldsymbol{\sigma}\mathbf{F}^{-T} = \mathbf{F}\mathbf{S}$ | Two-point ($\Omega_0 \to \Omega$) | **No** ($\mathbf{P}\mathbf{F}^T = \mathbf{F}\mathbf{P}^T$) | $\mathbf{Q}\mathbf{P}$ | Reference equilibrium; $\partial\psi/\partial\mathbf{F}$ |
+| **2nd PK** ($\mathbf{S}$) | $J\mathbf{F}^{-1}\boldsymbol{\sigma}\mathbf{F}^{-T} = \mathbf{F}^{-1}\mathbf{P}$ | Material ($\Omega_0 \to \Omega_0$) | Yes | $\mathbf{S}$ | Constitutive laws $\mathbf{S}(\mathbf{C})$; Total Lagrangian |
+
+*(1D sanity check: for an incompressible $J=1$ bar of initial area $A$ stretched by $\lambda$ under axial load $f$, $\sigma_{11} = \tau_{11} = \lambda f/A$, $P_{11} = f/A$ [engineering stress], and $S_{11} = f/(\lambda A)$.)*
+
+---
+
+## 2.2 Stress Power & Work Conjugacy
+
+*Planned — relating $\boldsymbol{\sigma}:\mathbf{D}$, $\boldsymbol{\tau}:\mathbf{D}$, $\mathbf{P}:\dot{\mathbf{F}}$, and $\mathbf{S}:\dot{\mathbf{E}}$.*
+
+## 2.3 Balance Laws (Strong & Weak Forms)
+
+*Planned — linear/angular momentum balance and weak forms in both $\Omega$ (Updated Lagrangian) and $\Omega_0$ (Total Lagrangian).*

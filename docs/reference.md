@@ -211,3 +211,18 @@ Motivated by 1D additive "true strain" $d\varepsilon = d\ell / \ell \implies \va
 | Material ($\Omega_0$) | $\mathbf{C}, \mathbf{E}, \dot{\mathbf{E}}$ | $\mathbf{A}^* = \mathbf{A}$ | Yes |
 | Spatial stretching ($\Omega$) | $\mathbf{b}, \mathbf{e}, \mathbf{D}$ | $\mathbf{a}^* = \mathbf{Q}\mathbf{a}\mathbf{Q}^T$ | Yes |
 | Spin / velocity gradient ($\Omega$) | $\mathbf{L}, \mathbf{W}$ | $\mathbf{Q}(\cdot)\mathbf{Q}^T + \dot{\mathbf{Q}}\mathbf{Q}^T$ | No |
+
+---
+
+## 2. Stress & Balance Laws
+
+### 2.1 Stress Tensors
+
+| Tensor | Definition / Conversions | Domain | Symmetric? | Objective Form |
+| --- | --- | --- | --- | --- |
+| Cauchy ($\boldsymbol{\sigma}$) | $d\mathbf{f} = \boldsymbol{\sigma}\mathbf{n}\,da$;\; $\boldsymbol{\sigma} = \tfrac{1}{J}\mathbf{P}\mathbf{F}^T = \tfrac{1}{J}\mathbf{F}\mathbf{S}\mathbf{F}^T$ | $\Omega \to \Omega$ | Yes | $\mathbf{Q}\boldsymbol{\sigma}\mathbf{Q}^T$ |
+| Kirchhoff ($\boldsymbol{\tau}$) | $\boldsymbol{\tau} = J\boldsymbol{\sigma} = \mathbf{F}\mathbf{S}\mathbf{F}^T = \mathbf{P}\mathbf{F}^T$ | $\Omega \to \Omega$ | Yes | $\mathbf{Q}\boldsymbol{\tau}\mathbf{Q}^T$ |
+| 1st PK ($\mathbf{P}$) | $d\mathbf{f} = \mathbf{P}\mathbf{N}\,dA$;\; $\mathbf{P} = J\boldsymbol{\sigma}\mathbf{F}^{-T} = \mathbf{F}\mathbf{S} = \boldsymbol{\tau}\mathbf{F}^{-T}$ | $\Omega_0 \to \Omega$ | No ($\mathbf{P}\mathbf{F}^T = \mathbf{F}\mathbf{P}^T$) | $\mathbf{Q}\mathbf{P}$ |
+| 2nd PK ($\mathbf{S}$) | $\mathbf{F}^{-1}d\mathbf{f} = \mathbf{S}\mathbf{N}\,dA$;\; $\mathbf{S} = \mathbf{F}^{-1}\mathbf{P} = \mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T} = J\mathbf{F}^{-1}\boldsymbol{\sigma}\mathbf{F}^{-T}$ | $\Omega_0 \to \Omega_0$ | Yes | $\mathbf{S}$ |
+
+*(Derived via Nanson's formula $\mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA$; $\mathbf{S} \leftrightarrow \boldsymbol{\tau}$ is an exact contravariant push-forward / pull-back pair.)*

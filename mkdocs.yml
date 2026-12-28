@@ -57,3 +57,4 @@ nav:
   - Notation: notation.md
   - Chapters:
       - 1. Kinematics: chapters/01_kinematics.md
+      - 2. Stress & Balance Laws: chapters/02_stress_and_balance.md
