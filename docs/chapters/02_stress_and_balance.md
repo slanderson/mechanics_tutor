@@ -80,7 +80,63 @@ Consider a cantilevered beam with one element through the thickness that bends s
 
 ## 2.2 Stress Power & Work Conjugacy
 
-*Planned — relating $\boldsymbol{\sigma}:\mathbf{D}$, $\boldsymbol{\tau}:\mathbf{D}$, $\mathbf{P}:\dot{\mathbf{F}}$, and $\mathbf{S}:\dot{\mathbf{E}}$.*
+Working with instantaneous **power** (rather than finite energy) remains valid even for dissipative, path-dependent materials like plasticity—and freezes the moving domain $\Omega(t)$ at an instant so the divergence theorem applies cleanly. The resulting stress–strain-rate pairings directly unlock hyperelastic constitutive laws (Chapter 3) and the FEA weak form (Section 2.3).
+
+![Stress power and work-conjugate pairs](../assets/ch02_work_conjugacy.svg)
+
+### Power Balance & Internal Stress Power
+
+For a body occupying $\Omega(t)$ with traction $\mathbf{t} = \boldsymbol{\sigma}\mathbf{n}$ on $\partial\Omega$, body force $\rho\mathbf{b}$, and velocity $\mathbf{v}$, applying the divergence theorem to the external mechanical power gives:
+
+$$
+\mathcal{P}_{\text{ext}} = \int_{\partial\Omega} \mathbf{t}\cdot\mathbf{v}\,da + \int_{\Omega} \rho\mathbf{b}\cdot\mathbf{v}\,dv = \int_{\Omega} \underbrace{\bigl(\nabla\cdot\boldsymbol{\sigma} + \rho\mathbf{b}\bigr)}_{\rho\dot{\mathbf{v}}}\cdot\mathbf{v}\,dv + \int_{\Omega} \boldsymbol{\sigma}:\mathbf{L}\,dv
+$$
+
+where $\mathbf{L} = \nabla\mathbf{v} = \dot{\mathbf{F}}\mathbf{F}^{-1}$ is the spatial velocity gradient (Section 1.7).
+
+* **Kinetic energy rate ($\dot{\mathcal{K}}$):** By conservation of mass ($\rho\,dv = \rho_0\,dV$), pulling the first integral back to the fixed domain $\Omega_0$ lets $\frac{d}{dt}$ pass inside without generating $\dot{\rho}$ or $\dot{J}$ terms:
+
+    $$
+    \int_{\Omega(t)} \rho\,\dot{\mathbf{v}}\cdot\mathbf{v}\,dv = \int_{\Omega_0} \rho_0\,\dot{\mathbf{v}}\cdot\mathbf{v}\,dV = \frac{d}{dt}\int_{\Omega_0} \frac{1}{2}\rho_0\|\mathbf{v}\|^2\,dV = \frac{d}{dt}\int_{\Omega(t)} \frac{1}{2}\rho\|\mathbf{v}\|^2\,dv = \dot{\mathcal{K}}
+    $$
+
+* **Internal stress power ($\mathcal{P}_{\text{int}}$):** Splitting $\mathbf{L} = \mathbf{D} + \mathbf{W}$ into symmetric rate of deformation $\mathbf{D} = \frac{1}{2}(\mathbf{L} + \mathbf{L}^T)$ and skew-symmetric spin $\mathbf{W} = \frac{1}{2}(\mathbf{L} - \mathbf{L}^T)$, symmetry of $\boldsymbol{\sigma}$ forces $\boldsymbol{\sigma}:\mathbf{W} = 0$ (spin does zero internal work):
+
+    $$
+    \mathcal{P}_{\text{int}} = \int_{\Omega} \boldsymbol{\sigma}:\mathbf{D}\,dv
+    $$
+
+### Work-Conjugate Pairs
+
+A stress tensor and a deformation-rate tensor are **work-conjugate** when their double contraction equals the internal stress power per unit volume (either current $dv$ or reference $dV$). Using $dv = J\,dV$ ($J = \det\mathbf{F}$), all four standard pairings express the exact same total internal power:
+
+$$
+\mathcal{P}_{\text{int}} = \int_{\Omega} \boldsymbol{\sigma}:\mathbf{D}\,dv = \int_{\Omega_0} \boldsymbol{\tau}:\mathbf{D}\,dV = \int_{\Omega_0} \mathbf{P}:\dot{\mathbf{F}}\,dV = \int_{\Omega_0} \mathbf{S}:\dot{\mathbf{E}}\,dV = \int_{\Omega_0} \frac{1}{2}\mathbf{S}:\dot{\mathbf{C}}\,dV
+$$
+
+| Stress Tensor | Conjugate Rate | Volume Measure | Primary Role |
+| --- | --- | --- | --- |
+| Cauchy $\boldsymbol{\sigma}$ | $\mathbf{D} = \tfrac{1}{2}(\mathbf{L} + \mathbf{L}^T)$ | Current $dv$ | Updated Lagrangian weak form |
+| Kirchhoff $\boldsymbol{\tau} = J\boldsymbol{\sigma}$ | $\mathbf{D} = \tfrac{1}{2}(\mathbf{L} + \mathbf{L}^T)$ | Reference $dV$ | Updated Lagrangian & finite plasticity |
+| 1st PK $\mathbf{P} = J\boldsymbol{\sigma}\mathbf{F}^{-T} = \mathbf{F}\mathbf{S}$ | $\dot{\mathbf{F}} = \mathbf{L}\mathbf{F}$ | Reference $dV$ | Total Lagrangian weak form & $\partial\psi/\partial\mathbf{F}$ |
+| 2nd PK $\mathbf{S} = \mathbf{F}^{-1}\mathbf{P} = \mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T}$ | $\dot{\mathbf{E}} = \mathbf{F}^T\mathbf{D}\,\mathbf{F} = \tfrac{1}{2}\dot{\mathbf{C}}$ | Reference $dV$ | Total Lagrangian constitutive laws & $2\,\partial\psi/\partial\mathbf{C}$ |
+
+*(Quick algebraic checks: using $\boldsymbol{\tau}:\mathbf{W} = 0$, $\mathbf{L} = \dot{\mathbf{F}}\mathbf{F}^{-1}$, trace cycling, and $\mathbf{P}^T = \mathbf{F}^{-1}\boldsymbol{\tau}$ gives $\boldsymbol{\tau}:\mathbf{D} = \operatorname{tr}(\boldsymbol{\tau}\mathbf{L}) = \operatorname{tr}(\boldsymbol{\tau}\dot{\mathbf{F}}\mathbf{F}^{-1}) = \operatorname{tr}(\mathbf{F}^{-1}\boldsymbol{\tau}\dot{\mathbf{F}}) = \operatorname{tr}(\mathbf{P}^T\dot{\mathbf{F}}) = \mathbf{P}:\dot{\mathbf{F}}$; similarly, inserting $\mathbf{F}^{-1}\mathbf{F} = \mathbf{I}$ and $\mathbf{F}^{-T}\mathbf{F}^T = \mathbf{I}$ gives $\boldsymbol{\tau}:\mathbf{D} = \operatorname{tr}\!\bigl(\mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T}\mathbf{F}^T\mathbf{D}\,\mathbf{F}\bigr) = \bigl(\mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T}\bigr):\bigl(\mathbf{F}^T\mathbf{D}\,\mathbf{F}\bigr) = \mathbf{S}:\dot{\mathbf{E}}$.)*
+
+### Caveats & Immediate Payoff
+
+* **Do not mix-and-match arbitrarily:** $\boldsymbol{\sigma}$ is not work-conjugate to $\dot{\mathbf{F}}$ or to the Euler–Almansi rate $\dot{\mathbf{e}}$. For *isotropic* materials (where $\boldsymbol{\tau}$ and $\mathbf{b} = \mathbf{V}^2$ share principal axes), $\boldsymbol{\tau}:\mathbf{D} = \sum_{i=1}^3 \tau_i\,\dot{\varepsilon}_i$, pairing Kirchhoff stress with principal logarithmic strain $\boldsymbol{\varepsilon} = \ln\mathbf{V}$ (Chapter 5).
+* **Hyperelastic stress relations (Chapter 3):** With strain energy density $\psi$ per unit reference volume $dV$ and zero dissipation ($\dot{\psi} = \dot{w}_{\text{int}}$):
+
+    $$
+    \mathbf{P} = \frac{\partial\psi}{\partial\mathbf{F}}, \qquad \mathbf{S} = \frac{\partial\psi}{\partial\mathbf{E}} = 2\,\frac{\partial\psi}{\partial\mathbf{C}}
+    $$
+
+* **Internal virtual work (Section 2.3):** Replacing velocity $\mathbf{v}$ with an admissible virtual displacement $\delta\mathbf{u}$ turns the exact same identity into the FEA internal virtual work:
+
+    $$
+    \int_{\Omega} \boldsymbol{\sigma}:\delta\mathbf{D}\,dv = \int_{\Omega_0} \mathbf{P}:\delta\mathbf{F}\,dV = \int_{\Omega_0} \mathbf{S}:\delta\mathbf{E}\,dV
+    $$
 
 ## 2.3 Balance Laws (Strong & Weak Forms)
 

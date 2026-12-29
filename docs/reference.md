@@ -226,3 +226,18 @@ Motivated by 1D additive "true strain" $d\varepsilon = d\ell / \ell \implies \va
 | 2nd PK ($\mathbf{S}$) | $\mathbf{F}^{-1}d\mathbf{f} = \mathbf{S}\mathbf{N}\,dA$;\; $\mathbf{S} = \mathbf{F}^{-1}\mathbf{P} = \mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T} = J\mathbf{F}^{-1}\boldsymbol{\sigma}\mathbf{F}^{-T}$ | $\Omega_0 \to \Omega_0$ | Yes | $\mathbf{S}$ |
 
 *(Derived via Nanson's formula $\mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA$; $\mathbf{S} \leftrightarrow \boldsymbol{\tau}$ is an exact contravariant push-forward / pull-back pair.)*
+
+### 2.2 Stress Power & Work Conjugacy
+
+$$
+\mathcal{P}_{\text{int}} = \int_{\Omega} \boldsymbol{\sigma}:\mathbf{D}\,dv = \int_{\Omega_0} \boldsymbol{\tau}:\mathbf{D}\,dV = \int_{\Omega_0} \mathbf{P}:\dot{\mathbf{F}}\,dV = \int_{\Omega_0} \mathbf{S}:\dot{\mathbf{E}}\,dV = \int_{\Omega_0} \frac{1}{2}\mathbf{S}:\dot{\mathbf{C}}\,dV
+$$
+
+| Stress | Conjugate Rate | Volume |
+| --- | --- | --- |
+| $\boldsymbol{\sigma}$ | $\mathbf{D}$ | Current $dv$ |
+| $\boldsymbol{\tau} = J\boldsymbol{\sigma}$ | $\mathbf{D}$ | Reference $dV$ |
+| $\mathbf{P} = J\boldsymbol{\sigma}\mathbf{F}^{-T}$ | $\dot{\mathbf{F}}$ | Reference $dV$ |
+| $\mathbf{S} = \mathbf{F}^{-1}\mathbf{P}$ | $\dot{\mathbf{E}} = \tfrac{1}{2}\dot{\mathbf{C}}$ | Reference $dV$ |
+
+* **Key consequences:** $\boldsymbol{\sigma}:\mathbf{W} = 0$ (spin does zero internal work); hyperelasticity uses $\mathbf{P} = \partial\psi/\partial\mathbf{F}$ and $\mathbf{S} = \partial\psi/\partial\mathbf{E} = 2\,\partial\psi/\partial\mathbf{C}$; replacing $\mathbf{v}$ with virtual displacement $\delta\mathbf{u}$ yields FEA internal virtual work. *(Isotropic materials also satisfy $\boldsymbol{\tau}:\mathbf{D} = \sum_i \tau_i \dot{\varepsilon}_i$ with $\boldsymbol{\varepsilon} = \ln\mathbf{V}$.)*
