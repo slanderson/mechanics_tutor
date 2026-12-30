@@ -140,4 +140,109 @@ $$
 
 ## 2.3 Balance Laws (Strong & Weak Forms)
 
-*Planned — linear/angular momentum balance and weak forms in both $\Omega$ (Updated Lagrangian) and $\Omega_0$ (Total Lagrangian).*
+Conservation of mass, linear momentum, and angular momentum govern every deformable solid and yield local partial differential equations (**strong forms**) in both the reference ($\Omega_0$) and current ($\Omega$) configurations. Converting those PDEs into integral **weak forms** (the Principle of Virtual Work) produces the exact starting point for both Total Lagrangian and Updated Lagrangian FEA.
+
+![Balance laws and strong-to-weak form pipeline](../assets/ch02_balance_laws.svg)
+
+### Conservation of Mass
+
+Following any material sub-region $\mathcal{P}_0 \subset \Omega_0$ as it deforms into $\mathcal{P} \subset \Omega$, total mass is conserved. Substituting the volume map $dv = J\,dV$ ($J = \det\mathbf{F} > 0$) transfers the spatial integral onto $\mathcal{P}_0$:
+
+$$
+\int_{\mathcal{P}} \rho\,dv = \int_{\mathcal{P}_0} \rho J\,dV = \int_{\mathcal{P}_0} \rho_0\,dV \quad\Longrightarrow\quad \rho J = \rho_0 \qquad (\text{equivalently } \rho\,dv = \rho_0\,dV)
+$$
+
+Because $\mathcal{P}_0$ is arbitrary, the integrand $\rho J - \rho_0$ must vanish pointwise.
+
+*(Check: differentiating $\rho J = \rho_0$ in time with $\dot{J} = J\,(\nabla\cdot\mathbf{v})$ from Section 1.7 yields $\dot{\rho}J + \rho J\,(\nabla\cdot\mathbf{v}) = 0$; dividing by $J > 0$ recovers the spatial continuity equation $\dot{\rho} + \rho\,(\nabla\cdot\mathbf{v}) = 0$.)*
+
+### Balance of Linear Momentum (Strong Forms)
+
+For the same material sub-region $\mathcal{P}_0 \mapsto \mathcal{P}$, Newton's second law balances the rate of change of linear momentum against surface traction forces $d\mathbf{f}$ and body force per unit mass $\mathbf{b}$:
+
+$$
+\frac{d}{dt}\int_{\mathcal{P}(t)} \rho\mathbf{v}\,dv = \int_{\partial\mathcal{P}} d\mathbf{f} + \int_{\mathcal{P}} \rho\mathbf{b}\,dv
+$$
+
+Using conservation of mass ($\rho\,dv = \rho_0\,dV$) to move the left-hand side onto the fixed domain $\mathcal{P}_0$ lets $\frac{d}{dt}$ pass straight inside:
+
+$$
+\frac{d}{dt}\int_{\mathcal{P}(t)} \rho\mathbf{v}\,dv = \frac{d}{dt}\int_{\mathcal{P}_0} \rho_0\mathbf{v}\,dV = \int_{\mathcal{P}_0} \rho_0\dot{\mathbf{v}}\,dV = \int_{\mathcal{P}(t)} \rho\dot{\mathbf{v}}\,dv
+$$
+
+Here $\mathbf{b}_0(\mathbf{X}, t) \equiv \mathbf{b}(\boldsymbol{\chi}(\mathbf{X}, t), t)$ is the body force per unit mass evaluated at the same particle (so $\rho_0\mathbf{b}_0\,dV = \rho\mathbf{b}\,dv$). Because every overdot denotes the material time derivative (following a fixed particle $\mathbf{X}$), $\mathbf{v} = \dot{\mathbf{u}}$ and $\dot{\mathbf{v}} = \ddot{\mathbf{u}}$ identically for a solid in both forms below.
+
+Applying the divergence theorem to the surface traction integral and localizing over arbitrary sub-regions produces two equivalent strong forms:
+
+* **Spatial (Updated Lagrangian, on $\Omega$):** Substitute $d\mathbf{f} = \boldsymbol{\sigma}\mathbf{n}\,da$ ($df_i = \sigma_{ij} n_j\,da$) and apply $\int_{\partial\mathcal{P}} \sigma_{ij} n_j\,da = \int_{\mathcal{P}} \frac{\partial\sigma_{ij}}{\partial x_j}\,dv$:
+
+    $$
+    \nabla \cdot \boldsymbol{\sigma} + \rho\mathbf{b} = \rho\dot{\mathbf{v}} \qquad \left(\frac{\partial \sigma_{ij}}{\partial x_j} + \rho b_i = \rho\dot{v}_i\right)
+    $$
+
+* **Reference (Total Lagrangian, on $\Omega_0$):** Substitute $d\mathbf{f} = \mathbf{P}\mathbf{N}\,dA$ ($df_i = P_{iI} N_I\,dA$) and apply $\int_{\partial\mathcal{P}_0} P_{iI} N_I\,dA = \int_{\mathcal{P}_0} \frac{\partial P_{iI}}{\partial X_I}\,dV$:
+
+    $$
+    \nabla_0 \cdot \mathbf{P} + \rho_0\mathbf{b}_0 = \rho_0\ddot{\mathbf{u}} \qquad \left(\frac{\partial P_{iI}}{\partial X_I} + \rho_0 b_{0i} = \rho_0\ddot{u}_i\right)
+    $$
+
+*(Why $\dot{\mathbf{v}}$ in one and $\ddot{\mathbf{u}}$ in the other? They represent the exact same particle acceleration. The spatial form conventionally uses $\dot{\mathbf{v}}$ because Cauchy's equation applies to all continua—including fluids with no reference displacement field $\mathbf{u}$, where $\dot{\mathbf{v}} = \frac{\partial\mathbf{v}}{\partial t}\big|_{\mathbf{x}} + (\nabla\mathbf{v})\mathbf{v}$—while the reference form on $\Omega_0$ is specific to solids solved for displacement $\mathbf{u}(\mathbf{X}, t)$.)*
+
+Because $\mathbf{P}$ is unsymmetric, $\nabla_0 \cdot \mathbf{P}$ differentiates with respect to and contracts on the **second (reference) index $I$** ($\frac{\partial P_{iI}}{\partial X_I}$), matching $df_i = P_{iI} N_I\,dA$. For **quasi-static** problems, inertia is neglected ($\dot{\mathbf{v}} = \ddot{\mathbf{u}} = \mathbf{0}$).
+
+### Balance of Angular Momentum (Stress Symmetry)
+
+Balancing angular momentum on an infinitesimal cube of edge length $h$ in $\Omega$ (**Panel A**), opposing shear stresses $\sigma_{21}$ and $\sigma_{12}$ produce a net torque scaling as $(\sigma_{21} - \sigma_{12})h^3$, whereas rotational inertia scales as mass times radius squared ($\propto h^3 \cdot h^2 = h^5$). Dividing by $h^3$ and letting $h \to 0$ eliminates inertia and forces $\sigma_{21} = \sigma_{12}$, i.e., $\boldsymbol{\sigma} = \boldsymbol{\sigma}^T$.
+
+Substituting the stress conversions $\boldsymbol{\tau} = J\boldsymbol{\sigma}$, $\boldsymbol{\sigma} = \frac{1}{J}\mathbf{P}\mathbf{F}^T$, and $\boldsymbol{\sigma} = \frac{1}{J}\mathbf{F}\mathbf{S}\mathbf{F}^T$ (Section 2.1) yields:
+
+$$
+\boldsymbol{\sigma} = \boldsymbol{\sigma}^T, \qquad \boldsymbol{\tau} = \boldsymbol{\tau}^T, \qquad \mathbf{S} = \mathbf{S}^T, \qquad \mathbf{P}\mathbf{F}^T = \mathbf{F}\mathbf{P}^T
+$$
+
+The constraint $\mathbf{P}\mathbf{F}^T = \mathbf{F}\mathbf{P}^T$ is satisfied automatically whenever $\mathbf{P} = \mathbf{F}\mathbf{S}$ with symmetric $\mathbf{S}$.
+
+### From Strong Form to Weak Form (Principle of Virtual Work)
+
+Partition the reference boundary $\partial\Omega_0 = \Gamma_{0u} \cup \Gamma_{0t}$ (and its deformed image $\partial\Omega = \Gamma_u \cup \Gamma_t$) into non-overlapping parts (**Panel A**):
+
+* **Essential (Dirichlet) boundary ($\Gamma_{0u}, \Gamma_u$):** displacement is prescribed ($\mathbf{u} = \bar{\mathbf{u}}$).
+* **Natural (Neumann) boundary ($\Gamma_{0t}, \Gamma_t$):** traction is prescribed ($\mathbf{P}\mathbf{N} = \bar{\mathbf{t}}_0$ on $\Gamma_{0t}$, or $\boldsymbol{\sigma}\mathbf{n} = \bar{\mathbf{t}}$ on $\Gamma_t$).
+
+Choose any smooth **virtual displacement (test function)** $\delta\mathbf{u}$ satisfying $\delta\mathbf{u} = \mathbf{0}$ on $\Gamma_u$ (equivalently $\Gamma_{0u}$). Here the **variation operator** $\delta(\cdot) \equiv \left.\frac{d}{d\epsilon}(\cdot)\right|_{\epsilon=0}$ denotes a directional (Gateaux) derivative along the perturbed field $\mathbf{u}_\epsilon = \mathbf{u} + \epsilon\,\delta\mathbf{u}$. Since $\mathbf{F} = \mathbf{I} + \frac{\partial\mathbf{u}}{\partial\mathbf{X}}$, differentiating at $\epsilon = 0$ gives:
+
+$$
+\mathbf{F}(\mathbf{u} + \epsilon\,\delta\mathbf{u}) = \mathbf{I} + \frac{\partial\mathbf{u}}{\partial\mathbf{X}} + \epsilon\,\frac{\partial(\delta\mathbf{u})}{\partial\mathbf{X}} \quad\Longrightarrow\quad \delta\mathbf{F} = \frac{\partial(\delta\mathbf{u})}{\partial\mathbf{X}} \qquad \left(\delta F_{iI} = \frac{\partial(\delta u_i)}{\partial X_I}\right)
+$$
+
+#### Total Lagrangian Weak Form (on $\Omega_0$)
+
+Dot the reference strong form with $\delta\mathbf{u}$ and integrate over $\Omega_0$. For the stress-divergence term, integrate by parts in 3D via the product rule $\frac{\partial(P_{iI}\delta u_i)}{\partial X_I} = \frac{\partial P_{iI}}{\partial X_I}\delta u_i + P_{iI}\frac{\partial(\delta u_i)}{\partial X_I}$ and the divergence theorem:
+
+$$
+\int_{\Omega_0} \frac{\partial P_{iI}}{\partial X_I}\,\delta u_i\,dV = \int_{\Omega_0} \frac{\partial(P_{iI}\delta u_i)}{\partial X_I}\,dV - \int_{\Omega_0} P_{iI}\frac{\partial(\delta u_i)}{\partial X_I}\,dV = \int_{\partial\Omega_0} P_{iI} N_I\,\delta u_i\,dA - \int_{\Omega_0} \mathbf{P}:\delta\mathbf{F}\,dV
+$$
+
+Applying $\delta\mathbf{u} = \mathbf{0}$ on $\Gamma_{0u}$ and $P_{iI} N_I = \bar{t}_{0i}$ on $\Gamma_{0t}$, then moving the internal term to the left-hand side, yields the **Total Lagrangian weak form**:
+
+$$
+\int_{\Omega_0} \rho_0\ddot{\mathbf{u}}\cdot\delta\mathbf{u}\,dV + \int_{\Omega_0} \mathbf{P}:\delta\mathbf{F}\,dV = \int_{\Omega_0} \rho_0\mathbf{b}_0\cdot\delta\mathbf{u}\,dV + \int_{\Gamma_{0t}} \bar{\mathbf{t}}_0\cdot\delta\mathbf{u}\,dA
+$$
+
+Using work conjugacy (Section 2.2) with $\mathbf{P} = \mathbf{F}\mathbf{S}$ and $\delta\mathbf{E} = \frac{1}{2}(\delta\mathbf{F}^T\mathbf{F} + \mathbf{F}^T\delta\mathbf{F})$, the internal virtual work is equivalently $\int_{\Omega_0} \mathbf{S}:\delta\mathbf{E}\,dV$.
+
+#### Updated Lagrangian Weak Form (on $\Omega$)
+
+Repeating the same steps on the current domain $\Omega$ (with $\delta\mathbf{u} = \mathbf{0}$ on $\Gamma_u$ and $\sigma_{ij} n_j = \bar{t}_i$ on $\Gamma_t$) replaces $\mathbf{P}:\delta\mathbf{F}$ with $\sigma_{ij}\frac{\partial(\delta u_i)}{\partial x_j} = \boldsymbol{\sigma}:\nabla\delta\mathbf{u}$. Because $\boldsymbol{\sigma} = \boldsymbol{\sigma}^T$, the skew-symmetric part of $\nabla\delta\mathbf{u}$ drops out, leaving only $\delta\mathbf{D} \equiv \frac{1}{2}\!\bigl(\nabla\delta\mathbf{u} + (\nabla\delta\mathbf{u})^T\bigr)$:
+
+$$
+\int_{\Omega} \rho\dot{\mathbf{v}}\cdot\delta\mathbf{u}\,dv + \int_{\Omega} \boldsymbol{\sigma}:\delta\mathbf{D}\,dv = \int_{\Omega} \rho\mathbf{b}\cdot\delta\mathbf{u}\,dv + \int_{\Gamma_t} \bar{\mathbf{t}}\cdot\delta\mathbf{u}\,da
+$$
+
+With Kirchhoff stress $\boldsymbol{\tau} = J\boldsymbol{\sigma}$ and $dv = J\,dV$, the internal term also satisfies $\int_{\Omega} \boldsymbol{\sigma}:\delta\mathbf{D}\,dv = \int_{\Omega_0} \boldsymbol{\tau}:\delta\mathbf{D}\,dV$ (Section 2.2).
+
+### Why FEA Uses the Weak Form & Load Types
+
+* **Reduced continuity requirement:** The strong form differentiates $\mathbf{P}$ or $\boldsymbol{\sigma}$ (which already depend on first derivatives of $\mathbf{u}$), requiring second derivatives of $\mathbf{u}$. Integration by parts shifts one derivative onto $\delta\mathbf{u}$, so standard continuous ($C^0$) finite elements suffice.
+* **Natural BCs & discrete equations:** Prescribed tractions $\bar{\mathbf{t}}_0$ (or $\bar{\mathbf{t}}$) enter directly as right-hand-side integrals. Inserting finite-element shape functions $\delta\mathbf{u} = \sum_a N_a\,\delta\mathbf{u}_a$ for arbitrary nodal variations $\delta\mathbf{u}_a$ yields the semi-discrete system $\mathbf{M}\ddot{\mathbf{u}} + \mathbf{f}_{\text{int}}(\mathbf{u}) = \mathbf{f}_{\text{ext}}$ (or $\mathbf{f}_{\text{int}}(\mathbf{u}) = \mathbf{f}_{\text{ext}}$ in statics; Chapter 6).
+* **Dead vs. follower loads:** A **dead load** has prescribed nominal traction $\bar{\mathbf{t}}_0$ on $\Gamma_{0t}$ independent of $\mathbf{u}$, so $\mathbf{f}_{\text{ext}}$ is constant in Total Lagrangian. A **follower load** (such as pressure $\bar{\mathbf{t}} = -p\mathbf{n}$ acting on the deformed surface $\Gamma_t$) depends on $\mathbf{u}$; pulling it back via Nanson's formula $\mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA$ gives $\bar{\mathbf{t}}_0\,dA = -pJ\mathbf{F}^{-T}\mathbf{N}\,dA$, so its linearization contributes a load-stiffness term in Newton's method.

@@ -9,7 +9,7 @@ The repository is structured around a **single source of truth**: every page is 
 - [`docs/reference.md`](docs/reference.md) — Compact single-page formula and property reference sheet.
 - [`docs/notation.md`](docs/notation.md) — Symbols, tensor configuration domains ($\Omega_0$ vs. $\Omega$), index conventions, and operators.
 - [`docs/chapters/01_kinematics.md`](docs/chapters/01_kinematics.md) — Chapter 1: Kinematics.
-- [`docs/chapters/02_stress_and_balance.md`](docs/chapters/02_stress_and_balance.md) — Chapter 2: Stress & Balance Laws *(in progress)*.
+- [`docs/chapters/02_stress_and_balance.md`](docs/chapters/02_stress_and_balance.md) — Chapter 2: Stress & Balance Laws.
 
 ## Local Setup & Preview
 

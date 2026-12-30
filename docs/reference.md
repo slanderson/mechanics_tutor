@@ -241,3 +241,15 @@ $$
 | $\mathbf{S} = \mathbf{F}^{-1}\mathbf{P}$ | $\dot{\mathbf{E}} = \tfrac{1}{2}\dot{\mathbf{C}}$ | Reference $dV$ |
 
 * **Key consequences:** $\boldsymbol{\sigma}:\mathbf{W} = 0$ (spin does zero internal work); hyperelasticity uses $\mathbf{P} = \partial\psi/\partial\mathbf{F}$ and $\mathbf{S} = \partial\psi/\partial\mathbf{E} = 2\,\partial\psi/\partial\mathbf{C}$; replacing $\mathbf{v}$ with virtual displacement $\delta\mathbf{u}$ yields FEA internal virtual work. *(Isotropic materials also satisfy $\boldsymbol{\tau}:\mathbf{D} = \sum_i \tau_i \dot{\varepsilon}_i$ with $\boldsymbol{\varepsilon} = \ln\mathbf{V}$.)*
+
+### 2.3 Balance Laws & Weak Forms
+
+* **Conservation of mass:** $\rho J = \rho_0 \iff \rho\,dv = \rho_0\,dV$ (where $J = \det\mathbf{F}$); spatial continuity check: $\dot{\rho} + \rho\,(\nabla\cdot\mathbf{v}) = 0$.
+* **Angular momentum (symmetry):** $\boldsymbol{\sigma} = \boldsymbol{\sigma}^T$, $\boldsymbol{\tau} = \boldsymbol{\tau}^T$, $\mathbf{S} = \mathbf{S}^T$, and $\mathbf{P}\mathbf{F}^T = \mathbf{F}\mathbf{P}^T$.
+
+| Formulation | Strong Form (Local PDE) | Weak Form (Virtual Work) | Internal Term Notes |
+| --- | --- | --- | --- |
+| **Total Lagrangian ($\Omega_0$)** | $\nabla_0\cdot\mathbf{P} + \rho_0\mathbf{b}_0 = \rho_0\ddot{\mathbf{u}}$ (index: $\frac{\partial P_{iI}}{\partial X_I} + \rho_0 b_{0i} = \rho_0\ddot{u}_i$) | $\int_{\Omega_0}\rho_0\ddot{\mathbf{u}}\cdot\delta\mathbf{u}\,dV + \int_{\Omega_0}\mathbf{P}:\delta\mathbf{F}\,dV = \int_{\Omega_0}\rho_0\mathbf{b}_0\cdot\delta\mathbf{u}\,dV + \int_{\Gamma_{0t}}\bar{\mathbf{t}}_0\cdot\delta\mathbf{u}\,dA$ | $\delta\mathbf{F} = \frac{\partial(\delta\mathbf{u})}{\partial\mathbf{X}}$;\; $\mathbf{P}:\delta\mathbf{F} = \mathbf{S}:\delta\mathbf{E}$ |
+| **Updated Lagrangian ($\Omega$)** | $\nabla\cdot\boldsymbol{\sigma} + \rho\mathbf{b} = \rho\dot{\mathbf{v}}$ (index: $\frac{\partial \sigma_{ij}}{\partial x_j} + \rho b_i = \rho\dot{v}_i$) | $\int_{\Omega}\rho\dot{\mathbf{v}}\cdot\delta\mathbf{u}\,dv + \int_{\Omega}\boldsymbol{\sigma}:\delta\mathbf{D}\,dv = \int_{\Omega}\rho\mathbf{b}\cdot\delta\mathbf{u}\,dv + \int_{\Gamma_t}\bar{\mathbf{t}}\cdot\delta\mathbf{u}\,da$ | $\delta\mathbf{D} = \frac{1}{2}\!\bigl(\nabla\delta\mathbf{u} + (\nabla\delta\mathbf{u})^T\bigr)$;\; $\int_\Omega \boldsymbol{\sigma}:\delta\mathbf{D}\,dv = \int_{\Omega_0} \boldsymbol{\tau}:\delta\mathbf{D}\,dV$ |
+
+* **BCs & loads:** $\delta\mathbf{u} = \mathbf{0}$ on $\Gamma_u$ ($\Gamma_{0u}$); $\dot{\mathbf{v}} = \ddot{\mathbf{u}}$ is the same material acceleration in both forms (set to $\mathbf{0}$ in quasi-statics); a follower pressure $\bar{\mathbf{t}} = -p\mathbf{n}$ pulls back via Nanson's formula ($\mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA$) to $\bar{\mathbf{t}}_0\,dA = -pJ\mathbf{F}^{-T}\mathbf{N}\,dA$.

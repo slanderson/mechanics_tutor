@@ -7,8 +7,8 @@ Every document is authored in plain Markdown under `docs/` so it reads cleanly s
 ## Syllabus
 
 1. **Kinematics** — Motion map, deformation gradient, Cauchy–Green tensors, finite strain measures, area/volume maps (Nanson's formula), pull-back/push-forward, rate kinematics, and frame indifference.
-2. **Stress & Balance Laws** — Cauchy, Kirchhoff, and First/Second Piola–Kirchhoff stresses, Piola transforms, work conjugacy, and strong/weak forms of momentum balance. *(In progress)*
-3. **Hyperelasticity & Linearization** — Strain energy density, objectivity and isotropy, standard constitutive models, elasticity tensors, and consistent linearization.
+2. **Stress & Balance Laws** — Cauchy, Kirchhoff, and First/Second Piola–Kirchhoff stresses, Piola transforms, work conjugacy, and strong/weak forms of momentum balance.
+3. **Hyperelasticity & Linearization** — Strain energy density, objectivity and isotropy, standard constitutive models, elasticity tensors, and consistent linearization. *(In progress)*
 4. **Small-Strain Plasticity** — Yield surfaces ($J_2$ / von Mises), associative flow, hardening, KKT loading/unloading conditions, radial return mapping, and the algorithmic tangent.
 5. **Finite-Strain Plasticity** — Multiplicative ($\mathbf{F} = \mathbf{F}^e \mathbf{F}^p$) and hypoelastic/corotational formulations, return mapping in principal logarithmic strain space, and consistent tangents.
 6. **Nonlinear FEA** — Total Lagrangian and Updated Lagrangian discretizations, material and geometric stiffness matrices, locking/incompressibility considerations, and Newton–Raphson solution strategies.
