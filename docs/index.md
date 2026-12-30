@@ -11,7 +11,7 @@ Every document is authored in plain Markdown under `docs/` so it reads cleanly s
 3. **Hyperelasticity & Linearization** — Strain energy density, objectivity and isotropy, standard constitutive models, elasticity tensors, and consistent linearization. *(In progress)*
 4. **Small-Strain Plasticity** — Yield surfaces ($J_2$ / von Mises), associative flow, hardening, KKT loading/unloading conditions, radial return mapping, and the algorithmic tangent.
 5. **Finite-Strain Plasticity** — Multiplicative ($\mathbf{F} = \mathbf{F}^e \mathbf{F}^p$) and hypoelastic/corotational formulations, return mapping in principal logarithmic strain space, and consistent tangents.
-6. **Nonlinear FEA** — Total Lagrangian and Updated Lagrangian discretizations, material and geometric stiffness matrices, locking/incompressibility considerations, and Newton–Raphson solution strategies.
+6. **Nonlinear FEA** — Total Lagrangian and Updated Lagrangian discretizations, material and geometric stiffness matrices, locking/incompressibility remedies, Newton–Raphson solution strategies, and explicit vs. implicit dynamic time integration.
 
 ## How to Use These Notes
 

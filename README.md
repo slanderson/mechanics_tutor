@@ -10,6 +10,7 @@ The repository is structured around a **single source of truth**: every page is 
 - [`docs/notation.md`](docs/notation.md) — Symbols, tensor configuration domains ($\Omega_0$ vs. $\Omega$), index conventions, and operators.
 - [`docs/chapters/01_kinematics.md`](docs/chapters/01_kinematics.md) — Chapter 1: Kinematics.
 - [`docs/chapters/02_stress_and_balance.md`](docs/chapters/02_stress_and_balance.md) — Chapter 2: Stress & Balance Laws.
+- [`docs/chapters/03_hyperelasticity.md`](docs/chapters/03_hyperelasticity.md) — Chapter 3: Hyperelasticity & Linearization *(in progress)*.
 
 ## Local Setup & Preview
 

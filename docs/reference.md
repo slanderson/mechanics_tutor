@@ -253,3 +253,30 @@ $$
 | **Updated Lagrangian ($\Omega$)** | $\nabla\cdot\boldsymbol{\sigma} + \rho\mathbf{b} = \rho\dot{\mathbf{v}}$ (index: $\frac{\partial \sigma_{ij}}{\partial x_j} + \rho b_i = \rho\dot{v}_i$) | $\int_{\Omega}\rho\dot{\mathbf{v}}\cdot\delta\mathbf{u}\,dv + \int_{\Omega}\boldsymbol{\sigma}:\delta\mathbf{D}\,dv = \int_{\Omega}\rho\mathbf{b}\cdot\delta\mathbf{u}\,dv + \int_{\Gamma_t}\bar{\mathbf{t}}\cdot\delta\mathbf{u}\,da$ | $\delta\mathbf{D} = \frac{1}{2}\!\bigl(\nabla\delta\mathbf{u} + (\nabla\delta\mathbf{u})^T\bigr)$;\; $\int_\Omega \boldsymbol{\sigma}:\delta\mathbf{D}\,dv = \int_{\Omega_0} \boldsymbol{\tau}:\delta\mathbf{D}\,dV$ |
 
 * **BCs & loads:** $\delta\mathbf{u} = \mathbf{0}$ on $\Gamma_u$ ($\Gamma_{0u}$); $\dot{\mathbf{v}} = \ddot{\mathbf{u}}$ is the same material acceleration in both forms (set to $\mathbf{0}$ in quasi-statics); a follower pressure $\bar{\mathbf{t}} = -p\mathbf{n}$ pulls back via Nanson's formula ($\mathbf{n}\,da = J\mathbf{F}^{-T}\mathbf{N}\,dA$) to $\bar{\mathbf{t}}_0\,dA = -pJ\mathbf{F}^{-T}\mathbf{N}\,dA$.
+
+---
+
+## 3. Hyperelasticity & Linearization
+
+### 3.1 Strain Energy Density, Objectivity, Isotropy & Stress
+
+* **Potential & symmetry reductions:** Conservative reversible elasticity requires $\psi(\mathbf{F})$ per unit $dV$ ($\dot{\psi} = \mathbf{P}:\dot{\mathbf{F}} = \mathbf{S}:\dot{\mathbf{E}} = \frac{1}{2}\mathbf{S}:\dot{\mathbf{C}}$); objectivity $\psi(\mathbf{Q}\mathbf{F}) = \psi(\mathbf{F}) \implies \psi = \hat{\psi}(\mathbf{C}) = \tilde{\psi}(\mathbf{E})$ (guarantees $\mathbf{S} = \mathbf{S}^T$ and $\mathbf{P}\mathbf{F}^T = \mathbf{F}\mathbf{P}^T$); isotropy $\psi(\mathbf{F}\mathbf{Q}_0) = \psi(\mathbf{F}) \implies \psi = \psi(I_1, I_2, I_3)$.
+* **Stress relations** (with $\mathbf{C} = \mathbf{F}^T\mathbf{F}$, $\mathbf{E} = \frac{1}{2}(\mathbf{C} - \mathbf{I})$, $J = \det\mathbf{F}$):
+
+    $$
+    \mathbf{S} = 2\,\frac{\partial\hat{\psi}}{\partial\mathbf{C}} = \frac{\partial\tilde{\psi}}{\partial\mathbf{E}}, \qquad \mathbf{P} = \frac{\partial\psi}{\partial\mathbf{F}} = \mathbf{F}\mathbf{S}, \qquad \boldsymbol{\tau} = \mathbf{F}\mathbf{S}\mathbf{F}^T = 2\,\mathbf{F}\,\frac{\partial\hat{\psi}}{\partial\mathbf{C}}\,\mathbf{F}^T, \qquad \boldsymbol{\sigma} = \frac{1}{J}\boldsymbol{\tau}
+    $$
+
+| Scalar | Definition | Derivative $\partial(\cdot)/\partial\mathbf{C}$ |
+| --- | --- | --- |
+| $I_1$ | $\operatorname{tr}(\mathbf{C}) = \lambda_1^2 + \lambda_2^2 + \lambda_3^2$ | $\mathbf{I}$ |
+| $I_2$ | $\frac{1}{2}\!\left[(\operatorname{tr}\mathbf{C})^2 - \operatorname{tr}(\mathbf{C}^2)\right]$ | $I_1\mathbf{I} - \mathbf{C}$ |
+| $I_3$ | $\det(\mathbf{C}) = J^2$ | $I_3\,\mathbf{C}^{-1}$ |
+| $J$ | $\det\mathbf{F} = I_3^{1/2}$ | $\frac{1}{2}J\,\mathbf{C}^{-1}$ |
+| $\ln J$ | $\frac{1}{2}\ln I_3$ | $\frac{1}{2}\mathbf{C}^{-1}$ |
+
+* **General isotropic 2nd PK stress:**
+
+    $$
+    \mathbf{S} = 2\,\frac{\partial\psi}{\partial\mathbf{C}} = 2\!\left[\left(\frac{\partial\psi}{\partial I_1} + I_1\frac{\partial\psi}{\partial I_2}\right)\mathbf{I} - \frac{\partial\psi}{\partial I_2}\,\mathbf{C} + I_3\frac{\partial\psi}{\partial I_3}\,\mathbf{C}^{-1}\right]
+    $$

@@ -58,3 +58,4 @@ nav:
   - Chapters:
       - 1. Kinematics: chapters/01_kinematics.md
       - 2. Stress & Balance Laws: chapters/02_stress_and_balance.md
+      - 3. Hyperelasticity & Linearization: chapters/03_hyperelasticity.md
