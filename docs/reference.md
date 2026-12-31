@@ -280,3 +280,18 @@ $$
     $$
     \mathbf{S} = 2\,\frac{\partial\psi}{\partial\mathbf{C}} = 2\!\left[\left(\frac{\partial\psi}{\partial I_1} + I_1\frac{\partial\psi}{\partial I_2}\right)\mathbf{I} - \frac{\partial\psi}{\partial I_2}\,\mathbf{C} + I_3\frac{\partial\psi}{\partial I_3}\,\mathbf{C}^{-1}\right]
     $$
+
+### 3.2 Isochoric–Volumetric Split & Standard Hyperelastic Models
+
+* **Small-strain Hooke's law & moduli:** $\boldsymbol{\sigma}_{\text{lin}} = \lambda(\operatorname{tr}\boldsymbol{\varepsilon}_{\text{lin}})\mathbf{I} + 2\mu\,\boldsymbol{\varepsilon}_{\text{lin}} = \kappa(\operatorname{tr}\boldsymbol{\varepsilon}_{\text{lin}})\mathbf{I} + 2\mu\,\operatorname{dev}(\boldsymbol{\varepsilon}_{\text{lin}})$ with $\mu = G = \frac{E}{2(1+\nu)}$, $\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)} = \kappa - \frac{2}{3}\mu$, $\kappa = \frac{E}{3(1-2\nu)}$ ($\lambda, \kappa \to \infty$ as $\nu \to 0.5$).
+* **Flory split & modified invariants:** $\mathbf{F} = J^{1/3}\bar{\mathbf{F}}$ ($\det\bar{\mathbf{F}} = 1$),\; $\bar{\mathbf{C}} = J^{-2/3}\mathbf{C}$,\; $\bar{\mathbf{b}} = J^{-2/3}\mathbf{b}$,\; $\bar{I}_1 = J^{-2/3}I_1$,\; $\bar{I}_2 = J^{-4/3}I_2$,\; $\bar{I}_3 = 1$;\; decoupled energy $\psi(\mathbf{C}) = \psi_{\text{iso}}(\bar{\mathbf{C}}) + U(J)$.
+* **Spherical–deviatoric stress & pressure:** $\boldsymbol{\sigma} = \sigma_m\mathbf{I} + \operatorname{dev}(\boldsymbol{\sigma})$ with $\sigma_m = \frac{1}{3}\operatorname{tr}(\boldsymbol{\sigma})$ and tension-positive hydrostatic stress $p = U'(J)$ ($U(1) = U'(1) = 0$, $U''(1) = \kappa$).
+
+| Model | Energy $\psi$ | Stress Formula |
+| --- | --- | --- |
+| **SVK** | $\frac{\lambda}{2}(\operatorname{tr}\mathbf{E})^2 + \mu\,\mathbf{E}:\mathbf{E}$ | $\mathbf{S} = \lambda(\operatorname{tr}\mathbf{E})\mathbf{I} + 2\mu\,\mathbf{E}$ |
+| **Coupled Neo-Hookean** | $\frac{\mu}{2}(I_1 - 3) - \mu\ln J + \frac{\lambda}{2}(\ln J)^2$ | $\boldsymbol{\tau} = \mu(\mathbf{b} - \mathbf{I}) + \lambda(\ln J)\mathbf{I}$ |
+| **Decoupled Neo-Hookean** | $\frac{\mu}{2}(\bar{I}_1 - 3) + U(J)$ | $\boldsymbol{\tau} = \mu\,\operatorname{dev}(\bar{\mathbf{b}}) + Jp\,\mathbf{I}$ |
+| **Hencky (Log-Strain)** | $\frac{\kappa}{2}(\ln J)^2 + \mu\,\|\operatorname{dev}\boldsymbol{\varepsilon}\|^2$ | $\boldsymbol{\tau} = \kappa(\ln J)\mathbf{I} + 2\mu\,\operatorname{dev}(\boldsymbol{\varepsilon})$ |
+
+* **Standard $U(J)$ choices:** Simo–Miehe $\frac{\kappa}{2}\!\left(\frac{J^2 - 1}{2} - \ln J\right)$ [$p = \frac{\kappa}{2}(J - J^{-1})$]; quadratic log $\frac{\kappa}{2}(\ln J)^2$ [$p = \frac{\kappa\ln J}{J}$]; quadratic penalty $\frac{\kappa}{2}(J - 1)^2$ [$p = \kappa(J - 1)$].
