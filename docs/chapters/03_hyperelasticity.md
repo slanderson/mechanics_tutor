@@ -244,4 +244,96 @@ Common volumetric potentials $U(J)$ all satisfy $U(1) = U'(1) = 0$ and $U''(1) =
 
 ## 3.3 Elasticity Tensors & Consistent Linearization
 
-*Planned — material and spatial elasticity tensors ($\mathbb{C}, \mathbb{A}, \mathbb{c}$) and directional linearization of the weak form (material + geometric stiffness).*
+Implicit nonlinear FEA solves the discrete weak-form residual using Newton–Raphson, which requires the exact tangent stiffness matrix $\mathbf{K}_T = \mathbf{K}_{\text{mat}} + \mathbf{K}_{\text{geo}}$ for quadratic convergence (whereas explicit dynamics skips assembling $\mathbf{K}_T$ entirely). Linearizing the weak form splits $\mathbf{K}_T$ cleanly into a material contribution (from the 4th-order elasticity tensor) and a geometric contribution (from existing stress acting on deforming geometry).
+
+![Consistent linearization: material and geometric stiffness](../assets/ch03_linearization.svg)
+
+### Weak-Form Residual & Directional Derivative Notation
+
+Write the full Total Lagrangian weak form from Section 2.3 as a residual functional equal to zero for every admissible virtual displacement $\delta\mathbf{u}$ ($\delta\mathbf{u} = \mathbf{0}$ on $\Gamma_{0u}$):
+
+$$
+G(\mathbf{u}, \ddot{\mathbf{u}}; \delta\mathbf{u}) = \underbrace{\int_{\Omega_0}\rho_0\ddot{\mathbf{u}}\cdot\delta\mathbf{u}\,dV}_{G_{\text{inert}}} + \underbrace{\int_{\Omega_0}\mathbf{S}:\delta\mathbf{E}\,dV}_{G_{\text{int}}} - \underbrace{\left(\int_{\Omega_0}\rho_0\mathbf{b}_0\cdot\delta\mathbf{u}\,dV + \int_{\Gamma_{0t}}\bar{\mathbf{t}}_0\cdot\delta\mathbf{u}\,dA\right)}_{G_{\text{ext}}} = 0
+$$
+
+Here $G_{\text{int}}$ (internal virtual work) discretizes to $\delta\mathbf{u}_h^T\,\mathbf{f}_{\text{int}}(\mathbf{u}_h)$, and $G_{\text{ext}}$ (external virtual work) discretizes to $\delta\mathbf{u}_h^T\,\mathbf{f}_{\text{ext}}$. We focus on linearizing $G_{\text{int}}$ because $G_{\text{inert}}$ is already linear in $\ddot{\mathbf{u}}$ (producing the constant mass matrix $\mathbf{M}$, which adds $\frac{1}{\beta\Delta t^2}\mathbf{M}$ to the effective tangent in implicit dynamics; Chapter 6), and dead loads $G_{\text{ext}}$ do not depend on $\mathbf{u}$.
+
+The **directional (Gateaux) derivative** of a functional $f$ evaluated at base state $(\mathbf{u})$ along step direction $[\Delta\mathbf{u}]$ is defined as an ordinary 1D derivative with respect to scalar $\epsilon$:
+
+$$
+D f(\mathbf{u})[\Delta\mathbf{u}] \equiv \left.\frac{d}{d\epsilon}\,f(\mathbf{u} + \epsilon\,\Delta\mathbf{u})\right|_{\epsilon=0}
+$$
+
+It obeys the standard single-variable product rule, chain rule, and differentiation under the integral sign on fixed $\Omega_0$. Imposing the first-order Taylor approximation $G(\mathbf{u} + \Delta\mathbf{u}; \delta\mathbf{u}) \approx 0$ yields the **Newton–Raphson linearization equation** to solve for the unknown step $\Delta\mathbf{u}$:
+
+$$
+G(\mathbf{u}; \delta\mathbf{u}) + D G(\mathbf{u}; \delta\mathbf{u})[\Delta\mathbf{u}] = 0 \quad\Longrightarrow\quad D G(\mathbf{u}; \delta\mathbf{u})[\Delta\mathbf{u}] = -G(\mathbf{u}; \delta\mathbf{u})
+$$
+
+which discretizes directly to the linear system $\mathbf{K}_T\,\Delta\mathbf{u}_h = -\mathbf{R}(\mathbf{u}_h)$ (with $\delta\mathbf{u}$ indexing rows and $\Delta\mathbf{u}$ indexing columns).
+
+| Field | Role | Depends on $\mathbf{u}$? | Action of $D(\cdot)[\Delta\mathbf{u}]$ |
+| --- | --- | --- | --- |
+| $\mathbf{u}$ | Current displacement guess | Base state being perturbed | $D\mathbf{u}[\Delta\mathbf{u}] = \Delta\mathbf{u}$ |
+| $\delta\mathbf{u}$ | Virtual displacement (test function) | **No** (fixed weight, row of $\mathbf{K}_T$) | $D(\delta\mathbf{u})[\Delta\mathbf{u}] = \mathbf{0}$ |
+| $\Delta\mathbf{u}$ | Unknown Newton increment | Step direction solved for (column of $\mathbf{K}_T$) | Input direction inside $[\Delta\mathbf{u}]$ |
+
+From $\mathbf{F} = \mathbf{I} + \frac{\partial\mathbf{u}}{\partial\mathbf{X}}$ and $\mathbf{E} = \frac{1}{2}(\mathbf{F}^T\mathbf{F} - \mathbf{I})$, the kinematic increments are $\Delta\mathbf{F} = \frac{\partial(\Delta\mathbf{u})}{\partial\mathbf{X}}$, $D(\delta\mathbf{F})[\Delta\mathbf{u}] = \mathbf{0}$, and $\Delta\mathbf{E} = \frac{1}{2}(\Delta\mathbf{F}^T\mathbf{F} + \mathbf{F}^T\Delta\mathbf{F})$. Crucially, because $\mathbf{F}(\mathbf{u})$ appears inside $\delta\mathbf{E} = \frac{1}{2}(\delta\mathbf{F}^T\mathbf{F} + \mathbf{F}^T\delta\mathbf{F})$, its directional derivative is **nonzero**: $D(\delta\mathbf{E})[\Delta\mathbf{u}] = \frac{1}{2}(\delta\mathbf{F}^T\Delta\mathbf{F} + \Delta\mathbf{F}^T\delta\mathbf{F}) = \operatorname{sym}(\Delta\mathbf{F}^T\delta\mathbf{F})$.
+
+### Material Stiffness ($\mathbf{K}_{\text{mat}}$) & Geometric Stiffness ($\mathbf{K}_{\text{geo}}$)
+
+Applying the product rule to $G_{\text{int}} = \int_{\Omega_0}\mathbf{S}:\delta\mathbf{E}\,dV$ (with $D\mathbf{S}[\Delta\mathbf{u}] = \mathbb{C}:\Delta\mathbf{E}$ and $\mathbf{S}:D(\delta\mathbf{E})[\Delta\mathbf{u}] = (\Delta\mathbf{F}\,\mathbf{S}):\delta\mathbf{F}$ using $\mathbf{S} = \mathbf{S}^T$) yields the **linearized Total Lagrangian internal virtual work**:
+
+$$
+D G_{\text{int}}[\Delta\mathbf{u}] = \underbrace{\int_{\Omega_0} \delta\mathbf{E} : \mathbb{C} : \Delta\mathbf{E}\,dV}_{\text{Material stiffness } (\mathbf{K}_{\text{mat}})} \;+\; \underbrace{\int_{\Omega_0} (\Delta\mathbf{F}\,\mathbf{S}) : \delta\mathbf{F}\,dV}_{\text{Geometric stiffness } (\mathbf{K}_{\text{geo}})}
+$$
+
+where the 4th-order **material elasticity tensor** is:
+
+$$
+\mathbb{C} \equiv \frac{\partial\mathbf{S}}{\partial\mathbf{E}} = 2\,\frac{\partial\mathbf{S}}{\partial\mathbf{C}} = 4\,\frac{\partial^2\hat{\psi}}{\partial\mathbf{C}\partial\mathbf{C}} \qquad \left(\mathcal{C}_{IJKL} = 2\,\frac{\partial S_{IJ}}{\partial C_{KL}} = 4\,\frac{\partial^2\hat{\psi}}{\partial C_{IJ}\partial C_{KL}}\right)
+$$
+
+Equivalently, linearizing the $\mathbf{P}:\delta\mathbf{F}$ form (where $D(\delta\mathbf{F})[\Delta\mathbf{u}] = \mathbf{0}$) packages both terms into the **first elasticity tensor** $\mathbb{A} \equiv \frac{\partial\mathbf{P}}{\partial\mathbf{F}} = \frac{\partial^2\psi}{\partial\mathbf{F}\partial\mathbf{F}}$:
+
+$$
+D G_{\text{int}}[\Delta\mathbf{u}] = \int_{\Omega_0} \delta\mathbf{F} : \mathbb{A} : \Delta\mathbf{F}\,dV, \qquad \mathcal{A}_{iIjJ} = \underbrace{\delta_{ij} S_{IJ}}_{\text{geometric}} + \underbrace{F_{iK} F_{jL}\,\mathcal{C}_{KILJ}}_{\text{material}}
+$$
+
+**Physical meaning of $\mathbf{K}_{\text{geo}}$ (Panel B):** Unlike $\mathbf{K}_{\text{mat}}$, geometric stiffness depends only on the **currently existing stress** $\mathbf{S}$ (it vanishes at $\mathbf{S} = \mathbf{0}$):
+
+* **Tension ($\mathbf{S} > 0 \implies \mathbf{K}_{\text{geo}} > 0$):** Existing tension pulls a deflected structure back straight, increasing stiffness (like tightening a guitar string).
+* **Compression ($\mathbf{S} < 0 \implies \mathbf{K}_{\text{geo}} < 0$):** Existing compression pushes a bowed member further out, reducing stiffness until $\mathbf{K}_{\text{mat}} + \mathbf{K}_{\text{geo}}$ becomes singular (**Euler buckling**).
+
+### Updated Lagrangian Equivalence & Spatial Elasticity Tensor ($\mathbb{c}$)
+
+Pushing both terms forward from $\Omega_0$ to $\Omega$ via $dV = dv/J$, $\Delta\mathbf{F} = (\nabla\Delta\mathbf{u})\mathbf{F}$, $\delta\mathbf{F} = (\nabla\delta\mathbf{u})\mathbf{F}$, and $\boldsymbol{\tau} = \mathbf{F}\mathbf{S}\mathbf{F}^T = J\boldsymbol{\sigma}$ gives the **linearized Updated Lagrangian internal virtual work**:
+
+$$
+D G_{\text{int}}[\Delta\mathbf{u}] = \underbrace{\int_{\Omega} \delta\mathbf{D} : \mathbb{c} : \Delta\mathbf{D}\,dv}_{\mathbf{K}_{\text{mat}}} \;+\; \underbrace{\int_{\Omega} \bigl((\nabla\Delta\mathbf{u})\,\boldsymbol{\sigma}\bigr) : (\nabla\delta\mathbf{u})\,dv}_{\mathbf{K}_{\text{geo}}}
+$$
+
+where $\Delta\mathbf{D} = \operatorname{sym}(\nabla\Delta\mathbf{u})$, $\delta\mathbf{D} = \operatorname{sym}(\nabla\delta\mathbf{u})$, and the **spatial elasticity tensor** $\mathbb{c}$ is the push-forward of $\mathbb{C}$ scaled by $1/J$:
+
+$$
+c_{ijkl} \equiv \frac{1}{J}\,F_{iI} F_{jJ} F_{kK} F_{lL}\,\mathcal{C}_{IJKL}
+$$
+
+Total Lagrangian and Updated Lagrangian are exact change-of-variable equivalents—factors of $\mathbf{F}$ simply move out of the reference strain derivatives ($\nabla_0 \to \nabla$) and into the pushed-forward stress ($\mathbf{S} \to \boldsymbol{\sigma}$) and modulus ($\mathbb{C} \to \mathbb{c}$)—so **both produce the exact same global tangent stiffness matrix $\mathbf{K}_T$**.
+
+### Tensor Symmetries ($6\times 6$ Voigt) & Coupled Neo-Hookean Tangent
+
+* **Minor symmetries** ($\mathcal{C}_{IJKL} = \mathcal{C}_{JIKL} = \mathcal{C}_{IJLK}$, from symmetric $\mathbf{S}, \mathbf{C}$): Reduce $3^4 = 81$ components to a **$6 \times 6$ matrix** in Voigt/Mandel notation.
+* **Major symmetry** ($\mathcal{C}_{IJKL} = \mathcal{C}_{KLIJ}$, from commuting mixed second derivatives of $\hat{\psi}$): Makes the $6\times 6$ matrix **symmetric** (at most 21 independent constants) and guarantees **$\mathbf{K}_T = \mathbf{K}_T^T$** under dead loads. *(Generalizing aside: follower pressure loads, friction, or non-associative plasticity can break symmetry of $\mathbf{K}_T$.)*
+
+In practical solvers, 4th-order tangents are usually taken from closed-form references, generated by symbolic/automatic differentiation, or verified against finite differences of the stress routine. For reference, the **coupled Neo-Hookean** model ($\mathbf{S} = \mu(\mathbf{I} - \mathbf{C}^{-1}) + \lambda(\ln J)\mathbf{C}^{-1}$, Section 3.1) yields (using $\frac{\partial C^{-1}_{IJ}}{\partial C_{KL}} = -\frac{1}{2}(C^{-1}_{IK}C^{-1}_{JL} + C^{-1}_{IL}C^{-1}_{JK})$):
+
+$$
+\mathcal{C}_{IJKL} = \lambda\,C^{-1}_{IJ} C^{-1}_{KL} + (\mu - \lambda\ln J)\!\left(C^{-1}_{IK} C^{-1}_{JL} + C^{-1}_{IL} C^{-1}_{JK}\right)
+$$
+
+$$
+c_{ijkl} = \frac{\lambda}{J}\,\delta_{ij}\delta_{kl} + \frac{\mu - \lambda\ln J}{J}\!\left(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}\right)
+$$
+
+At the undeformed state ($\mathbf{F} = \mathbf{I}$, $J = 1$, $\ln J = 0$), $c_{ijkl}$ collapses directly to the classical isotropic Hooke elasticity tensor $\lambda\delta_{ij}\delta_{kl} + \mu(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})$.

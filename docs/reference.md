@@ -295,3 +295,21 @@ $$
 | **Hencky (Log-Strain)** | $\frac{\kappa}{2}(\ln J)^2 + \mu\,\|\operatorname{dev}\boldsymbol{\varepsilon}\|^2$ | $\boldsymbol{\tau} = \kappa(\ln J)\mathbf{I} + 2\mu\,\operatorname{dev}(\boldsymbol{\varepsilon})$ |
 
 * **Standard $U(J)$ choices:** Simo–Miehe $\frac{\kappa}{2}\!\left(\frac{J^2 - 1}{2} - \ln J\right)$ [$p = \frac{\kappa}{2}(J - J^{-1})$]; quadratic log $\frac{\kappa}{2}(\ln J)^2$ [$p = \frac{\kappa\ln J}{J}$]; quadratic penalty $\frac{\kappa}{2}(J - 1)^2$ [$p = \kappa(J - 1)$].
+
+### 3.3 Elasticity Tensors & Consistent Linearization
+
+* **Directional linearization & Newton step:** $D f(\mathbf{u})[\Delta\mathbf{u}] \equiv \left.\frac{d}{d\epsilon}f(\mathbf{u} + \epsilon\,\Delta\mathbf{u})\right|_{\epsilon=0}$; solving $G(\mathbf{u}; \delta\mathbf{u}) + DG[\Delta\mathbf{u}] = 0$ gives $DG[\Delta\mathbf{u}] = -G(\mathbf{u}; \delta\mathbf{u})$, which in statics becomes $(\mathbf{K}_{\text{mat}} + \mathbf{K}_{\text{geo}})\,\Delta\mathbf{u}_h = -\mathbf{R}(\mathbf{u}_h)$ (with linear inertia $G_{\text{inert}}$ contributing $\mathbf{M}$, scaled by $\frac{1}{\beta\Delta t^2}$ in implicit dynamics).
+
+| Tensor | Domain | Definition / Relation | Weak-Form Role |
+| --- | --- | --- | --- |
+| **Material ($\mathbb{C}$)** | $\Omega_0$ | $\frac{\partial\mathbf{S}}{\partial\mathbf{E}} = 2\,\frac{\partial\mathbf{S}}{\partial\mathbf{C}} = 4\,\frac{\partial^2\hat{\psi}}{\partial\mathbf{C}\partial\mathbf{C}}$ | TL $\mathbf{K}_{\text{mat}}$: $\int_{\Omega_0}\delta\mathbf{E}:\mathbb{C}:\Delta\mathbf{E}\,dV$ |
+| **First ($\mathbb{A}$)** | $\Omega_0 \to \Omega$ | $\frac{\partial\mathbf{P}}{\partial\mathbf{F}} = \frac{\partial^2\psi}{\partial\mathbf{F}\partial\mathbf{F}}$;\; $\mathcal{A}_{iIjJ} = \delta_{ij}S_{IJ} + F_{iK}F_{jL}\mathcal{C}_{KILJ}$ | TL unified: $\int_{\Omega_0}\delta\mathbf{F}:\mathbb{A}:\Delta\mathbf{F}\,dV$ |
+| **Spatial ($\mathbb{c}$)** | $\Omega$ | $c_{ijkl} = \frac{1}{J}F_{iI}F_{jJ}F_{kK}F_{lL}\mathcal{C}_{IJKL}$ | UL $\mathbf{K}_{\text{mat}}$: $\int_{\Omega}\delta\mathbf{D}:\mathbb{c}:\Delta\mathbf{D}\,dv$ |
+
+* **Geometric stiffness ($\mathbf{K}_{\text{geo}}$):** TL $\int_{\Omega_0}(\Delta\mathbf{F}\,\mathbf{S}):\delta\mathbf{F}\,dV$ = UL $\int_{\Omega}\bigl((\nabla\Delta\mathbf{u})\,\boldsymbol{\sigma}\bigr):(\nabla\delta\mathbf{u})\,dv$ (tension stiffening $\mathbf{S} > 0$, compression softening/buckling $\mathbf{S} < 0$; vanishes at $\mathbf{S} = \mathbf{0}$). TL and UL give the exact same $\mathbf{K}_T$.
+* **Symmetries:** Hyperelastic $\mathbb{C}, \mathbb{c}$ have minor + major symmetries $\implies$ symmetric $6\times 6$ Voigt matrix and $\mathbf{K}_T = \mathbf{K}_T^T$ under dead loads.
+* **Coupled Neo-Hookean tangent:**
+
+    $$
+    \mathcal{C}_{IJKL} = \lambda\,C^{-1}_{IJ} C^{-1}_{KL} + (\mu - \lambda\ln J)\!\left(C^{-1}_{IK} C^{-1}_{JL} + C^{-1}_{IL} C^{-1}_{JK}\right), \qquad c_{ijkl} = \frac{\lambda}{J}\,\delta_{ij}\delta_{kl} + \frac{\mu - \lambda\ln J}{J}\!\left(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}\right)
+    $$
